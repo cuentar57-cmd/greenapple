@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Green Apple Peru – Celulares & Accesorios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script>
+(function(){
+  var saved = localStorage.getItem('theme');
+  var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+  if(saved === 'light' || (!saved && prefersLight)){
+    document.documentElement.setAttribute('data-theme','light');
+  }
+})();
+</script>
+<style>
+/* FIX GITHUB PAGES - anular estilos externos */
+html, body { color: #e8faea !important; }
+a, a:link, a:visited, a:hover, a:active, a:focus { color: inherit !important; text-decoration: none !important; }
+button { color: inherit !important; }
+* { -webkit-tap-highlight-color: transparent; }
+.nav-brand, .nav-brand span { color: #1db954 !important; }
+.nav-brand small { color: #e63946 !important; }
+.nav-link, .nav-btn { color: rgba(232,250,234,.55) !important; }
+.section-title, .section-title * { color: #e8faea !important; }
+.section-title .hl { color: #1db954 !important; }
+.section-eyebrow { color: #1db954 !important; }
+.section-sub, .hero-sub { color: rgba(232,250,234,.55) !important; }
+.hero-badge { color: #2ecc71 !important; }
+.faq-q { color: #e8faea !important; }
+.faq-a p { color: rgba(232,250,234,.55) !important; }
+.faq-icon { color: #1db954 !important; }
+.card-brand { color: #1db954 !important; }
+.card-model { color: #e8faea !important; }
+.card-price { color: #e8faea !important; }
+.price-cur { color: #1db954 !important; }
+.stat-num { color: #e8faea !important; }
+.stat-num em { color: #1db954 !important; }
+.stat-label { color: rgba(232,250,234,.28) !important; }
+.acc-type { color: #1db954 !important; }
+.acc-title { color: #e8faea !important; }
+.acc-usd { color: #e8faea !important; }
+.tab-btn { color: rgba(232,250,234,.55) !important; }
+.tab-btn.active { color: #060a06 !important; }
+.btn-consult { color: #86efac !important; }
+.btn-detail { color: rgba(232,250,234,.55) !important; }
+.m-title { color: #e8faea !important; }
+.m-tag { color: #1db954 !important; }
+.m-pbox .cur { color: #1db954 !important; }
+.m-pbox .num { color: #e8faea !important; }
+.m-info .lbl { color: #1db954 !important; }
+.m-info .val { color: #e8faea !important; }
+.m-note { color: rgba(232,250,234,.28) !important; }
+.m-extra-item { color: rgba(232,250,234,.85) !important; }
+.footer-copy, .footer-link { color: rgba(232,250,234,.55) !important; }
+.ubic-label { color: #1db954 !important; }
+.ubic-val { color: #e8faea !important; }
+.cliente-name { color: #e8faea !important; }
+.cliente-model { color: #1db954 !important; }
+.mp-title { color: #e8faea !important; }
+.mp-sub { color: #1db954 !important; }
+.spec-pill { color: rgba(232,250,234,.55) !important; }
+.card-batt { color: rgba(232,250,234,.28) !important; }
+.m-chip { color: #e8faea !important; }
+
+/* Light mode overrides */
+body.light a, body.light a:link, body.light a:visited { color: inherit !important; }
+body.light { color: #0a1f0e !important; }
+body.light .section-title { color: #0a1f0e !important; }
+body.light .section-eyebrow { color: #16a34a !important; }
+body.light .faq-q { color: #0a1f0e !important; }
+body.light .faq-icon { color: #16a34a !important; }
+body.light .nav-brand span { color: #16a34a !important; }
+body.light .card-model, body.light .card-price { color: #0a1f0e !important; }
+body.light .card-brand { color: #16a34a !important; }
+body.light .acc-type { color: #16a34a !important; }
+body.light .acc-title, body.light .acc-usd { color: #0a1f0e !important; }
+body.light .tab-btn { color: rgba(10,31,14,.55) !important; }
+body.light .tab-btn.active { color: #fff !important; }
+body.light .section-sub, body.light .hero-sub { color: rgba(10,31,14,.6) !important; }
+body.light .stat-num { color: #0a1f0e !important; }
+body.light .stat-num em { color: #16a34a !important; }
+body.light .m-title { color: #0a1f0e !important; }
+body.light .m-tag { color: #16a34a !important; }
+body.light .faq-a p { color: rgba(10,31,14,.65) !important; }
+body.light .footer-copy, body.light .footer-link { color: rgba(10,31,14,.55) !important; }
+body.light .ubic-label { color: #16a34a !important; }
+body.light .ubic-val { color: #0a1f0e !important; }
+body.light .mp-title { color: #0a1f0e !important; }
+body.light .mp-sub { color: #16a34a !important; }
+body.light .m-extra-item { color: #0a1f0e !important; background: rgba(29,185,84,.08) !important; border-color: rgba(29,185,84,.2) !important; }
+body.light .m-chip { color: #166534 !important; background: rgba(29,185,84,.1) !important; border-color: rgba(29,185,84,.3) !important; }
+body.light .m-cc { border: 1px solid rgba(0,0,0,.1) !important; }
+body.light .m-wa { background: linear-gradient(135deg,#16a34a,#15803d) !important; color: #fff !important; }
+body.light .m-pbox { background: rgba(29,185,84,.1) !important; border-color: rgba(29,185,84,.25) !important; }
+body.light .m-info { background: rgba(29,185,84,.07) !important; border-color: rgba(29,185,84,.2) !important; }
+body.light .product-modal { background: #f0f9f2 !important; }
+</style>
+
+<style>
+html[data-theme="light"]{background:#f0f9f2 !important}
+html[data-theme="light"] body{background:#f0f9f2 !important;color:#0a1f0e !important}
+:root{
+  --green:#1db954;--green2:#2ecc71;--green3:#a8f0c0;
+  --red:#e63946;--bg:#060a06;--bg2:#080e08;--bg3:#0d160d;
+  --panel:rgba(13,22,13,.85);--t:#e8faea;--t2:rgba(232,250,234,.55);--t3:rgba(232,250,234,.28);
+  --bd:rgba(29,185,84,.14);--bb:rgba(29,185,84,.35);--rx:18px;--rl:12px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+/* RESET GLOBAL - forzar colores correctos */
+a{color:inherit;text-decoration:none}
+button{color:inherit;font-family:'Nunito',sans-serif}
+a:link,a:visited,a:hover,a:active{color:inherit}
+.faq-q{color:var(--t) !important}
+.faq-icon{color:var(--green) !important}
+.section-title{color:var(--t) !important}
+.section-eyebrow{color:var(--green) !important}
+.nav-brand span{color:var(--green) !important}
+.nav-link{color:var(--t2) !important}
+.nav-btn{color:var(--t2) !important}
+.card-brand{color:var(--green) !important}
+.card-model{color:var(--t) !important}
+.card-price{color:var(--t) !important}
+.price-cur{color:var(--green) !important}
+.acc-type{color:var(--green) !important}
+.acc-title{color:var(--t) !important}
+.acc-usd{color:var(--t) !important}
+.stat-num{color:var(--t) !important}
+.stat-num em{color:var(--green) !important}
+.stat-label{color:var(--t3) !important}
+.section-sub{color:var(--t2) !important}
+.hero-sub{color:var(--t2) !important}
+.hero-badge{color:var(--green2) !important}
+.mp-title{color:var(--t) !important}
+.mp-sub{color:var(--green) !important}
+.footer-copy{color:var(--t2) !important}
+.footer-link{color:var(--t2) !important}
+.ubic-label{color:var(--green) !important}
+.ubic-val{color:var(--t) !important}
+.cliente-name{color:var(--t) !important}
+.cliente-model{color:var(--green) !important}
+.btn-consult{color:#86efac !important}
+.btn-detail{color:var(--t2) !important}
+.m-title{color:var(--t) !important}
+.m-pbox .cur{color:var(--green) !important}
+.m-pbox .num{color:var(--t) !important}
+.m-info .lbl{color:var(--green) !important}
+.m-info .val{color:var(--t) !important}
+.m-note{color:var(--t3) !important}
+.tab-btn{color:var(--t2) !important}
+.tab-btn.active{color:#060a06 !important}
+.spec-pill{color:var(--t2) !important}
+.card-batt{color:var(--t3) !important}
+
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:rgba(29,185,84,.3);border-radius:4px}
+html{background:var(--bg);scroll-behavior:smooth;transition:background .3s}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--t);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .3s,color .3s}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(2)}}
+@keyframes floatA{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(-3deg)}}
+@keyframes floatB{0%,100%{transform:translateY(0) rotate(3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+@keyframes greenGlow{0%,100%{box-shadow:0 0 30px rgba(29,185,84,.2)}50%{box-shadow:0 0 60px rgba(29,185,84,.45)}}
+@keyframes scanLine{0%{transform:translateY(-5px);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(100vh);opacity:0}}
+@keyframes shimmerGreen{0%{background-position:0% center}100%{background-position:200% center}}
+
+.peru-bar{height:3px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 28%,#fff 28%,#fff 72%,var(--red) 72%,var(--red) 100%);width:100%}
+
+/* NAV */
+.nav-wrap{position:fixed;top:14px;left:0;right:0;display:flex;justify-content:center;z-index:9999;pointer-events:none;animation:fadeUp .5s .05s both}
+.navbar{pointer-events:auto;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;background:rgba(6,10,6,.8);border:1px solid var(--bb);border-radius:14px;backdrop-filter:blur(28px);box-shadow:0 4px 24px rgba(0,0,0,.6),inset 0 1px 0 rgba(29,185,84,.1)}
+.nav-logo-area{display:flex;align-items:center;gap:8px;padding:2px 6px;text-decoration:none}
+.nav-logo-svg{width:28px;height:28px}
+.nav-brand{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:1px;line-height:1}
+.nav-brand span{color:var(--green)}
+.nav-brand small{color:var(--red);font-size:.7rem;letter-spacing:2px;display:block;font-family:'Nunito',sans-serif;font-weight:800;text-transform:uppercase;margin-top:-2px}
+.nav-sep{width:1px;height:16px;background:var(--bd);flex-shrink:0;margin:0 2px}
+.nav-link{font-size:.76rem;font-weight:700;color:var(--t2);text-decoration:none;padding:5px 10px;border-radius:8px;transition:all .2s}
+.nav-link:hover{color:var(--green2);background:rgba(29,185,84,.1)}
+.nav-actions{display:flex;align-items:center;gap:2px;margin-left:4px}
+.nav-btn{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:transparent;border:none;cursor:pointer;color:var(--t2);transition:all .2s;text-decoration:none}
+.nav-btn svg{width:15px;height:15px}
+.nav-btn:hover{background:rgba(29,185,84,.12);color:var(--green2)}
+.nav-btn.ig:hover{color:#e1306c}
+.nav-btn.wa:hover{color:#25d366}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:130px 24px 100px;text-align:center}
+.hero-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(29,185,84,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(29,185,84,.04) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 90% 90% at 50% 50%,black 20%,transparent 100%)}
+.hero-glow{position:absolute;top:15%;left:50%;transform:translateX(-50%);width:800px;height:600px;border-radius:50%;background:radial-gradient(ellipse,rgba(29,185,84,.07) 0%,rgba(29,185,84,.03) 40%,transparent 75%);pointer-events:none}
+.scan-line{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent 0%,rgba(29,185,84,.2) 40%,rgba(46,204,113,.35) 50%,rgba(29,185,84,.2) 60%,transparent 100%);pointer-events:none;animation:scanLine 9s linear infinite}
+.hero-corner{position:absolute;width:60px;height:60px;pointer-events:none}
+.hero-corner.tl{top:80px;left:24px;border-top:2px solid rgba(29,185,84,.3);border-left:2px solid rgba(29,185,84,.3)}
+.hero-corner.tr{top:80px;right:24px;border-top:2px solid rgba(29,185,84,.3);border-right:2px solid rgba(29,185,84,.3)}
+.hero-corner.bl{bottom:80px;left:24px;border-bottom:2px solid rgba(230,57,70,.25);border-left:2px solid rgba(230,57,70,.25)}
+.hero-corner.br{bottom:80px;right:24px;border-bottom:2px solid rgba(230,57,70,.25);border-right:2px solid rgba(230,57,70,.25)}
+.hero-devices{position:absolute;top:50%;transform:translateY(-50%);left:0;right:0;pointer-events:none;z-index:1}
+.device-float{position:absolute;background:var(--bg3);border:1px solid var(--bd);border-radius:18px;padding:12px}
+.device-float.d1{left:3%;top:-90px;width:110px;animation:floatA 6s ease-in-out infinite,greenGlow 4s ease-in-out infinite}
+.device-float.d2{right:3%;top:30px;width:100px;animation:floatB 7s ease-in-out infinite,greenGlow 4s ease-in-out 1s infinite}
+.device-float.d3{left:11%;bottom:-70px;width:85px;animation:floatA 8s ease-in-out infinite 1s,greenGlow 4s ease-in-out 2s infinite}
+.device-float.d4{right:11%;bottom:-90px;width:78px;animation:floatB 9s ease-in-out infinite .5s,greenGlow 4s ease-in-out 3s infinite}
+.dev-notch{width:32px;height:7px;background:var(--bg);border-radius:99px;margin:0 auto 7px}
+.dev-screen-inner{display:flex;flex-direction:column;gap:4px}
+.dev-line-d{height:3px;background:rgba(29,185,84,.2);border-radius:2px}
+.dev-line-d.s{width:55%}
+.dev-app-row{display:flex;gap:3px;margin-top:4px}
+.dev-app-d{flex:1;height:18px;background:rgba(29,185,84,.1);border-radius:5px}
+.dev-label{font-size:.5rem;color:var(--green);text-align:center;margin-top:5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.hero-content{position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;font-size:.64rem;font-weight:800;text-transform:uppercase;letter-spacing:4px;color:var(--green2);border:1px solid rgba(29,185,84,.25);background:rgba(29,185,84,.07);padding:6px 16px;border-radius:999px;margin-bottom:18px;animation:fadeUp .7s .28s both}
+.badge-dot{width:5px;height:5px;border-radius:50%;background:var(--green2);animation:pulse 2s infinite;flex-shrink:0}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.5rem,8vw,6.5rem);letter-spacing:2px;line-height:.9;color:var(--t);margin-bottom:8px;animation:fadeUp .8s .4s both}
+.hero-title .green{background:linear-gradient(90deg,#1db954,#fff 30%,#2ecc71 60%,#a8f0c0 80%,#1db954);background-size:300% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmerGreen 5s linear infinite}
+.flag-r{color:var(--red)}
+.flag-w{color:#fff}
+.hero-sub{font-size:.96rem;color:var(--t2);max-width:420px;margin:0 auto 36px;line-height:1.7;animation:fadeUp .8s .52s both}
+.hero-sub strong{color:var(--green2);font-weight:700}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:52px;animation:fadeUp .8s .62s both}
+.btn-prim{background:linear-gradient(135deg,var(--green),#17a348);color:#060a06;border:none;padding:14px 30px;border-radius:10px;font-weight:800;font-size:.88rem;cursor:pointer;transition:all .3s;font-family:'Nunito',sans-serif;letter-spacing:.5px;box-shadow:0 8px 28px rgba(29,185,84,.35)}
+.btn-prim:hover{transform:translateY(-3px);box-shadow:0 14px 38px rgba(29,185,84,.55)}
+.btn-sec{background:transparent;color:var(--t);border:1px solid var(--bb);padding:14px 30px;border-radius:10px;font-weight:700;font-size:.88rem;cursor:pointer;transition:all .3s;font-family:'Nunito',sans-serif}
+.btn-sec:hover{transform:translateY(-3px);border-color:var(--green2);color:var(--green2);background:rgba(29,185,84,.06)}
+.hero-stats{position:relative;z-index:2;display:flex;border:1px solid var(--bb);border-radius:var(--rx);background:rgba(6,10,6,.75);backdrop-filter:blur(20px);overflow:hidden;animation:fadeUp .8s .74s both}
+.hero-stats::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--red),var(--red) 20%,#fff 20%,#fff 80%,var(--red) 80%,var(--red));opacity:.4}
+.stat{padding:20px 26px;text-align:center;position:relative;flex:1}
+.stat+.stat::before{content:'';position:absolute;left:0;top:22%;bottom:22%;width:1px;background:var(--bd)}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--t);letter-spacing:1px;line-height:1}
+.stat-num em{color:var(--green);font-style:normal}
+.stat-label{font-size:.55rem;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:2px;margin-top:2px}
+
+/* SECTIONS */
+.section{padding:84px 24px;background:transparent}
+.section-alt{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.section-header{text-align:center;margin-bottom:52px}
+.section-eyebrow{font-size:.58rem;font-weight:800;text-transform:uppercase;letter-spacing:4px;color:var(--green);margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:10px}
+.section-eyebrow::before,.section-eyebrow::after{content:'';width:20px;height:2px;background:var(--green);opacity:.5;border-radius:1px}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,5vw,3.5rem);letter-spacing:2px;color:var(--t);line-height:1}
+.section-title .hl{color:var(--green)}
+.section-sub{color:var(--t2);margin-top:8px;font-size:.88rem;line-height:1.6}
+.container{max-width:1080px;margin:0 auto}
+
+/* TABS */
+.tabs-wrap{display:flex;justify-content:center;background:rgba(6,10,6,.7);border:1px solid var(--bd);border-radius:12px;padding:4px;width:fit-content;margin:0 auto 44px;gap:2px}
+.tab-btn{padding:9px 22px;border-radius:9px;border:none;font-family:'Nunito',sans-serif;font-weight:800;font-size:.78rem;cursor:pointer;background:transparent;color:var(--t2);transition:all .3s;text-transform:uppercase;letter-spacing:.5px}
+.tab-btn.active{background:var(--green);color:#060a06;box-shadow:0 4px 14px rgba(29,185,84,.35)}
+.tab-btn:not(.active):hover{color:var(--green2);background:rgba(29,185,84,.08)}
+
+/* PRODUCT GRID */
+.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,360px));gap:16px;justify-content:center;margin:0 auto}
+
+/* PRODUCT CARD */
+.product-card{background:var(--panel);border-radius:var(--rx);border:1px solid var(--bd);padding:26px 18px 18px;position:relative;overflow:hidden;transition:transform .4s cubic-bezier(.165,.84,.44,1),border-color .3s,box-shadow .4s;cursor:pointer;display:flex;flex-direction:column;backdrop-filter:blur(16px)}
+.product-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),var(--red) 20%,#fff 20%,#fff 80%,var(--red) 80%,var(--red));transform:scaleX(0);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.product-card::after{content:'';position:absolute;inset:0;border-radius:var(--rx);background:radial-gradient(ellipse 70% 40% at 50% 0%,rgba(29,185,84,.07),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.product-card:hover{transform:translateY(-8px);border-color:rgba(29,185,84,.4);box-shadow:0 28px 60px rgba(0,0,0,.65),0 0 40px rgba(29,185,84,.1)}
+.product-card:hover::before{transform:scaleX(1)}
+.product-card:hover::after{opacity:1}
+.corner-badge{position:absolute;top:14px;right:-24px;transform:rotate(45deg);width:95px;text-align:center;font-size:.5rem;font-weight:900;padding:3px 0;text-transform:uppercase;letter-spacing:1.5px;z-index:3}
+.corner-badge.sellado{background:var(--green);color:#060a06}
+.corner-badge.seminuevo{background:#0a4a20;color:var(--green2)}
+.corner-badge.exhibicion{background:var(--green);color:#060a06}
+.sale-tag{position:absolute;top:11px;left:11px;font-size:.55rem;font-weight:900;text-transform:uppercase;padding:3px 9px;border-radius:7px;display:flex;align-items:center;gap:4px;background:var(--red);color:#fff}
+.tag-dot{width:4px;height:4px;background:currentColor;border-radius:50%;display:inline-block;animation:pulse 1.5s infinite}
+.card-body{text-align:center;margin-top:auto;z-index:1}
+.card-brand{font-size:.58rem;font-weight:900;text-transform:uppercase;letter-spacing:3.5px;color:var(--green);margin-bottom:4px}
+.card-model{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:1px;color:var(--t);margin-bottom:10px;line-height:1}
+.card-specs{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:7px}
+.spec-pill{font-size:.72rem;font-weight:700;color:var(--t2);border:1px solid var(--bd);border-radius:8px;padding:3px 10px}
+.card-batt{font-size:.72rem;color:var(--t3);margin-bottom:11px;font-weight:600}
+.card-price{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--t);line-height:1;margin-bottom:10px}
+.card-price .price-cur{font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:900;color:var(--green);margin-right:3px;vertical-align:middle}
+.card-colors{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-bottom:14px}
+.color-chip{font-size:.62rem;font-weight:600;padding:2px 9px;border-radius:7px}
+.btn-consult{width:100%;background:linear-gradient(135deg,#1a4731,#145c3b);color:#86efac;border:none;padding:11px;border-radius:var(--rl);font-family:'Nunito',sans-serif;font-weight:800;font-size:.82rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;margin-bottom:7px;transition:opacity .2s,transform .2s}
+.btn-consult:hover{opacity:.9;transform:translateY(-1px)}
+.btn-detail{width:100%;background:transparent;border:1px solid var(--bd);color:var(--t2);padding:9px;border-radius:var(--rl);font-family:'Nunito',sans-serif;font-weight:700;font-size:.82rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:all .25s}
+.btn-detail svg{width:14px;height:14px;transition:transform .25s}
+.btn-detail:hover{color:var(--green2);border-color:rgba(29,185,84,.35)}
+.btn-detail:hover svg{transform:translateX(3px)}
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--t3)}
+.empty-icon{font-size:2.5rem;opacity:.2;margin-bottom:10px}
+.empty h3{font-size:.95rem;color:var(--t2)}
+
+/* ACCESSORIES */
+.acc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;max-width:900px;margin:0 auto}
+.acc-card{background:var(--panel);border:1px solid var(--bd);border-radius:var(--rl);padding:20px 16px;cursor:pointer;transition:all .35s cubic-bezier(.165,.84,.44,1);position:relative;overflow:hidden;backdrop-filter:blur(14px)}
+.acc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--green),var(--green2),transparent);transform:scaleX(0);transition:transform .35s;transform-origin:left}
+.acc-card:hover{transform:translateY(-5px);border-color:rgba(29,185,84,.3);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.acc-card:hover::after{transform:scaleX(1)}
+.acc-type{font-size:.58rem;font-weight:900;text-transform:uppercase;letter-spacing:2.5px;color:var(--green);margin-bottom:7px}
+.acc-title{font-size:.9rem;font-weight:700;color:var(--t);line-height:1.35;margin-bottom:10px}
+.acc-usd{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;color:var(--t);line-height:1}
+.acc-usd span{font-family:'Nunito',sans-serif;font-size:.72rem;font-weight:800;color:var(--green);margin-right:2px}
+.acc-btn{background:transparent;border:1px solid var(--bd);color:var(--green);padding:7px 14px;border-radius:9px;font-family:'Nunito',sans-serif;font-size:.77rem;font-weight:800;cursor:pointer;transition:all .2s;width:100%;text-transform:uppercase;margin-top:10px}
+.acc-btn:hover{background:rgba(29,185,84,.08);border-color:var(--bb)}
+.acc-promo{font-size:.75rem;font-weight:800;color:var(--green2);background:rgba(29,185,84,.1);border:1px solid rgba(29,185,84,.25);border-radius:8px;padding:5px 10px;margin-top:6px}
+
+
+
+/* FAQ */
+.faq-list{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+.faq-item{background:var(--panel);border:1px solid var(--bd);border-radius:var(--rl);overflow:hidden;transition:border-color .3s;backdrop-filter:blur(14px)}
+.faq-item.open{border-color:rgba(29,185,84,.35)}
+.faq-q{width:100%;background:none;border:none;padding:17px 20px;text-align:left;cursor:pointer;font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:700;color:var(--t);display:flex;align-items:center;justify-content:space-between;gap:12px;transition:color .2s}
+.faq-q:hover{color:var(--green2)}
+.faq-icon{flex-shrink:0;color:var(--green);transition:transform .3s}
+.faq-item.open .faq-icon{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .38s ease}
+.faq-item.open .faq-a{max-height:200px}
+.faq-a p{padding:0 20px 18px;font-size:.86rem;color:var(--t2);line-height:1.7}
+
+/* PERU BANNER */
+.peru-banner{padding:52px 24px;background:linear-gradient(135deg,rgba(230,57,70,.08) 0%,transparent 40%,transparent 60%,rgba(29,185,84,.08) 100%);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);text-align:center}
+.peru-banner-inner{max-width:640px;margin:0 auto}
+.peru-flag-bar{display:flex;justify-content:center;margin-bottom:16px;gap:0}
+.flag-stripe{height:4px;border-radius:2px;width:60px}
+.flag-stripe.r{background:var(--red)}
+.flag-stripe.w{background:#fff}
+.peru-banner h3{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:2px;color:var(--t);margin-bottom:8px}
+.peru-banner p{color:var(--t2);font-size:.9rem;line-height:1.6;margin-bottom:20px}
+.peru-wa-btn{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,#1a4731,#145c3b);color:#86efac;border:none;padding:13px 28px;border-radius:10px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.88rem;cursor:pointer;text-decoration:none;transition:opacity .2s,transform .2s;text-transform:uppercase;letter-spacing:.5px}
+.peru-wa-btn:hover{opacity:.9;transform:translateY(-2px)}
+
+/* FOOTER */
+.footer{padding:48px 24px 120px;text-align:center;position:relative}
+.footer::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 28%,#fff 28%,#fff 72%,var(--red) 72%,var(--red) 100%);opacity:.5}
+.footer-logo-area{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px}
+.footer-logo-svg{width:36px;height:36px}
+.footer-brand{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:2px}
+.footer-brand .g{color:var(--green)}
+.footer-brand .p{color:var(--red)}
+.footer-tagline{font-size:.78rem;color:var(--t3);margin-bottom:22px;font-weight:600;letter-spacing:1px;text-transform:uppercase}
+.footer-links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.footer-link{font-size:.78rem;color:var(--t2);text-decoration:none;transition:color .2s;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.footer-link:hover{color:var(--green2)}
+.footer-social{display:flex;gap:10px;justify-content:center;margin-bottom:22px}
+.social-btn{width:36px;height:36px;border-radius:9px;border:1px solid var(--bd);background:transparent;display:flex;align-items:center;justify-content:center;color:var(--t2);transition:all .2s;text-decoration:none}
+.social-btn:hover{border-color:var(--bb);color:var(--green2);background:rgba(29,185,84,.08)}
+.footer-copy{font-size:.72rem;color:var(--t3);font-weight:600}
+.footer-copy strong{color:var(--green);font-weight:800}
+.footer-dev{font-size:.75rem;color:var(--t2);font-weight:600;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:6px}
+.dev-link{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-weight:800;color:#fff;padding:5px 14px;border-radius:999px;background:linear-gradient(45deg,#833ab4,#fd1d1d,#fcb045);background-size:200% auto;animation:igShimmer 3s linear infinite;transition:transform .2s,box-shadow .2s;box-shadow:0 3px 14px rgba(253,29,29,.35)}
+.dev-link:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(253,29,29,.5)}
+.dev-link svg{flex-shrink:0}
+@keyframes igShimmer{0%{background-position:0% center}100%{background-position:200% center}}
+@keyframes igPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+
+/* MODALS */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);z-index:9998;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-backdrop.open{opacity:1;pointer-events:all}
+.product-modal{position:fixed;bottom:0;left:0;right:0;width:100%;max-width:540px;margin:0 auto;transform:translateY(100%);background:var(--bg2);border-top:1px solid var(--bb);border-radius:22px 22px 0 0;z-index:9999;padding:26px 18px 36px;transition:transform .45s cubic-bezier(.16,1,.3,1);max-height:92svh;overflow-y:auto;overflow-x:hidden;box-sizing:border-box}
+.product-modal::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 28%,#fff 28%,#fff 72%,var(--red) 72%,var(--red) 100%);opacity:.6}
+.product-modal.open{transform:translateY(0) !important}
+.modal-handle{width:36px;height:4px;border-radius:2px;background:rgba(29,185,84,.3);margin:0 auto 20px}
+.m-tag{font-size:.58rem;font-weight:900;text-transform:uppercase;letter-spacing:3px;color:var(--green);margin-bottom:7px}
+.m-tag.ps{color:#818cf8}
+.m-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:1px;color:var(--t);margin-bottom:14px;line-height:1}
+.m-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.m-chip{font-size:.74rem;font-weight:700;color:var(--t2);border:1px solid var(--bd);border-radius:8px;padding:4px 12px}
+.m-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.m-info{background:rgba(29,185,84,.04);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}
+.lbl{font-size:.58rem;font-weight:900;text-transform:uppercase;letter-spacing:2px;color:var(--t3);margin-bottom:2px}
+.val{font-size:.85rem;font-weight:600;color:var(--t)}
+.m-colors{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.m-cc{font-size:.67rem;font-weight:700;padding:4px 12px;border-radius:8px}
+.m-extras{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.m-extra-item{font-size:.82rem;color:var(--t2);padding:8px 12px;background:rgba(29,185,84,.04);border-radius:9px;border:1px solid var(--bd);font-weight:500}
+.m-prices{display:flex;gap:10px;margin-bottom:16px}
+.m-pbox{background:rgba(29,185,84,.06);border:1px solid var(--bd);border-radius:12px;padding:14px;flex:1;text-align:center}
+.m-pbox .cur{font-size:.58rem;font-weight:900;text-transform:uppercase;letter-spacing:2px;color:var(--green);margin-bottom:2px}
+.m-pbox .num{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--t)}
+.m-wa{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#1a4731,#145c3b);color:#86efac;border:none;padding:13px;border-radius:12px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.88rem;cursor:pointer;text-decoration:none;margin-bottom:10px;transition:opacity .2s;text-transform:uppercase;letter-spacing:.5px}
+.m-wa:hover{opacity:.88}
+.m-note{font-size:.75rem;color:var(--t3);text-align:center;font-weight:600}
+.modal-close{position:absolute;top:20px;right:20px;background:rgba(29,185,84,.08);border:1px solid var(--bd);color:var(--t2);width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s}
+.modal-close:hover{color:var(--t);border-color:var(--bb)}
+
+/* UBICACION */
+.ubicacion-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;margin:0 auto;align-items:start}
+.ubicacion-info{display:flex;flex-direction:column;gap:16px}
+.ubic-item{display:flex;align-items:flex-start;gap:14px;background:var(--panel);border:1px solid var(--bd);border-radius:14px;padding:16px 18px;backdrop-filter:blur(14px)}
+.ubic-icon{font-size:1.4rem;flex-shrink:0;margin-top:2px}
+.ubic-label{font-size:.58rem;font-weight:900;text-transform:uppercase;letter-spacing:2px;color:var(--green);margin-bottom:3px}
+.ubic-val{font-size:.9rem;font-weight:600;color:var(--t);line-height:1.4}
+.ubic-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--green),#17a348);color:#060a06;border:none;padding:13px;border-radius:12px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.88rem;cursor:pointer;text-decoration:none;transition:opacity .2s,transform .2s;text-transform:uppercase;letter-spacing:.5px}
+.ubic-btn:hover{opacity:.9;transform:translateY(-2px)}
+.ubicacion-map{height:320px;border-radius:14px;overflow:hidden;border:1px solid var(--bd)}
+body.light .ubic-item{background:rgba(255,255,255,.95)}
+@media(max-width:700px){.ubicacion-wrap{grid-template-columns:1fr}.ubicacion-map{height:250px}}
+
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.reveal.show{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:700px){
+  /* NAV */
+  .navbar{padding:5px 8px 5px 6px;gap:4px;border-radius:12px}
+  .nav-brand{font-size:.95rem}
+  .nav-brand small{font-size:.6rem}
+  .nav-logo-svg{width:24px;height:24px}
+  .nav-link{display:none}
+  .nav-sep{display:none}
+  .nav-actions{gap:0;margin-left:2px}
+  .nav-btn{width:30px;height:30px;border-radius:8px}
+
+  /* HERO */
+  .hero{padding:110px 16px 80px;min-height:100svh}
+  .hero-devices{display:none}
+  .hero-corner{width:40px;height:40px}
+  .hero-badge{font-size:.58rem;letter-spacing:2.5px;padding:5px 12px}
+  .hero-title{font-size:clamp(2.8rem,14vw,4rem);letter-spacing:1px}
+  .hero-sub{font-size:.88rem;margin-bottom:28px}
+  .hero-cta{gap:10px;flex-direction:column;align-items:center}
+  .btn-prim,.btn-sec{width:100%;max-width:320px;padding:15px 20px;font-size:.9rem;text-align:center}
+  .hero-stats{width:100%;border-radius:14px}
+  .stat{padding:14px 10px}
+  .stat-num{font-size:1.5rem}
+  .stat-label{font-size:.48rem;letter-spacing:1px}
+
+  /* SECTIONS */
+  .section{padding:56px 16px}
+  .section-header{margin-bottom:32px}
+  .section-title{font-size:clamp(2rem,9vw,2.8rem)}
+  .section-sub{font-size:.83rem}
+
+  /* TABS */
+  .tabs-wrap{width:100%;border-radius:10px;padding:3px}
+  .tab-btn{padding:9px 0;font-size:.7rem;flex:1;text-align:center;letter-spacing:0}
+
+  /* PRODUCT GRID */
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .product-card{padding:22px 16px 16px}
+  .card-model{font-size:1.65rem}
+  .card-price{font-size:1.85rem}
+
+  /* ACCESSORIES GRID */
+  .acc-grid{grid-template-columns:1fr;gap:10px}
+  .acc-card{padding:18px 16px}
+
+  /* MODAL */
+  .product-modal{left:0 !important;right:0 !important;width:100% !important;max-width:100% !important;padding:20px 16px 36px;border-radius:18px 18px 0 0}
+  .m-grid{grid-template-columns:1fr}
+  .m-title{font-size:1.5rem;word-break:break-word}
+  .m-prices{flex-wrap:wrap;gap:10px}
+  .m-chips{flex-wrap:wrap}
+  .m-colors{flex-wrap:wrap}
+  .m-cc{font-size:.7rem}
+  .modal-close{top:14px;right:14px}
+  .m-pbox{min-width:120px}
+
+  /* UBICACION */
+  .ubicacion-wrap{grid-template-columns:1fr}
+  .ubicacion-map{height:220px}
+  .ubic-items{gap:8px}
+  .ubic-item{padding:12px 14px}
+
+  /* FAQ */
+  .faq-q{font-size:.85rem;padding:14px 14px}
+  .faq-a p{font-size:.85rem;padding:0 14px 14px}
+
+  /* FOOTER */
+  .footer-inner{flex-direction:column;gap:10px;text-align:center}
+  .footer-links{justify-content:center}
+
+  /* TOAST */
+  #ig-toast{max-width:90vw;right:-100vw!important}
+  #ig-toast.visible{right:5vw!important}
+
+  /* PS SECTION */
+  .ps-grid{grid-template-columns:1fr}
+  .ps-card{padding:20px 16px}
+}
+
+@media(max-width:400px){
+  .hero-title{font-size:clamp(2.4rem,12vw,3rem)}
+  .hero-stats{flex-wrap:wrap}
+  .stat{flex:1 1 45%}
+  .stat+.stat::before{display:none}
+}
+
+@media(min-width:701px) and (max-width:900px){
+  .product-grid{grid-template-columns:repeat(2,minmax(0,360px))}
+  .acc-grid{grid-template-columns:repeat(2,1fr)}
+  .section{padding:68px 20px}
+}
+
+@media(min-width:900px){
+  .product-grid{grid-template-columns:repeat(3,minmax(0,320px))}
+}
+
+/* LIGHT MODE */
+body.light{
+  --bg:#f0f9f2;--bg2:#e4f4e8;--bg3:#d2edda;
+  --panel:rgba(255,255,255,.95);
+  --t:#0a1f0e;--t2:rgba(10,31,14,.6);--t3:rgba(10,31,14,.35);
+  --bd:rgba(29,185,84,.25);--bb:rgba(29,185,84,.55);
+}
+html body.light,body.light{background:#f0f9f2 !important;color:var(--t)}
+html:has(body.light){background:#f0f9f2 !important}
+
+/* Navbar */
+body.light .navbar{background:rgba(235,250,239,.96);border-color:rgba(29,185,84,.35);box-shadow:0 4px 24px rgba(0,0,0,.08),inset 0 1px 0 rgba(29,185,84,.2)}
+body.light .nav-brand span{color:#16a34a}
+body.light .nav-link{color:rgba(10,31,14,.6)}
+body.light .nav-link:hover{color:#16a34a;background:rgba(29,185,84,.1)}
+body.light .nav-btn{color:rgba(10,31,14,.55)}
+body.light .nav-btn:hover{background:rgba(29,185,84,.12);color:#16a34a}
+body.light .nav-sep{background:rgba(29,185,84,.25)}
+
+/* Hero */
+body.light .hero{background:var(--bg)}
+body.light .hero-grid{background-image:linear-gradient(rgba(29,185,84,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(29,185,84,.09) 1px,transparent 1px)}
+body.light .hero-glow{background:radial-gradient(ellipse,rgba(29,185,84,.15) 0%,rgba(29,185,84,.06) 40%,transparent 75%)}
+body.light .hero-badge{background:rgba(29,185,84,.12);border-color:rgba(29,185,84,.4);color:#16a34a}
+body.light .hero-title{color:var(--t)}
+body.light .hero-sub{color:rgba(10,31,14,.65)}
+body.light .hero-stats{background:rgba(255,255,255,.9);border-color:rgba(29,185,84,.35)}
+body.light .stat-num{color:var(--t)}
+body.light .stat-num em{color:#16a34a}
+body.light .stat-label{color:rgba(10,31,14,.45)}
+
+/* Botones */
+body.light .btn-prim{background:linear-gradient(135deg,#1db954,#16a34a);color:#fff;box-shadow:0 8px 28px rgba(29,185,84,.3)}
+body.light .btn-prim:hover{box-shadow:0 14px 38px rgba(29,185,84,.45)}
+body.light .btn-sec{border-color:rgba(29,185,84,.5);color:#16a34a}
+body.light .btn-sec:hover{border-color:#1db954;background:rgba(29,185,84,.08);color:#16a34a}
+
+/* Secciones */
+body.light .section{background:#f0f9f2 !important}
+body.light .section-alt{background:linear-gradient(180deg,#e4f4e8,#f0f9f2) !important}
+body.light .section-eyebrow{color:#16a34a}
+body.light .section-title{color:var(--t)}
+body.light .section-title .hl{color:#16a34a}
+body.light .section-sub{color:rgba(10,31,14,.6)}
+
+/* Tabs */
+body.light .tabs-wrap{background:rgba(255,255,255,.85);border-color:rgba(29,185,84,.3)}
+body.light .tab-btn{color:rgba(10,31,14,.55)}
+body.light .tab-btn.active{background:#1db954;color:#fff}
+body.light .tab-btn:not(.active):hover{color:#16a34a;background:rgba(29,185,84,.1)}
+
+/* Cards productos */
+body.light .product-card{background:rgba(255,255,255,.98);border-color:rgba(29,185,84,.2);box-shadow:0 4px 20px rgba(0,0,0,.07)}
+body.light .product-card:hover{border-color:rgba(29,185,84,.45);box-shadow:0 28px 60px rgba(0,0,0,.12),0 0 40px rgba(29,185,84,.12)}
+body.light .card-brand{color:#16a34a}
+body.light .card-model{color:var(--t)}
+body.light .card-specs .spec-pill{border-color:rgba(29,185,84,.3);color:rgba(10,31,14,.65);background:rgba(29,185,84,.07)}
+body.light .card-batt{color:rgba(10,31,14,.45)}
+body.light .card-price{color:var(--t)}
+body.light .card-price .price-cur{color:#16a34a}
+body.light .btn-consult{background:linear-gradient(135deg,#d4f5e0,#bfedd0);color:#166534;border:1px solid rgba(29,185,84,.3)}
+body.light .btn-consult:hover{opacity:.85}
+body.light .btn-detail{border-color:rgba(29,185,84,.3);color:rgba(10,31,14,.6)}
+body.light .btn-detail:hover{color:#16a34a;border-color:#1db954;background:rgba(29,185,84,.06)}
+body.light .sale-tag{background:#dc2626;color:#fff}
+body.light .corner-badge.sellado{background:#1db954;color:#fff}
+body.light .corner-badge.exhibicion{background:#16a34a;color:#fff}
+body.light .corner-badge.seminuevo{background:#14532d;color:#bbf7d0}
+
+/* Accesorios */
+body.light .acc-card{background:rgba(255,255,255,.98);border-color:rgba(29,185,84,.2);box-shadow:0 4px 16px rgba(0,0,0,.06)}
+body.light .acc-type{color:#16a34a}
+body.light .acc-title{color:var(--t)}
+body.light .acc-usd{color:var(--t)}
+body.light .acc-promo{color:#166534;background:rgba(29,185,84,.1);border-color:rgba(29,185,84,.25)}
+body.light .acc-btn{background:linear-gradient(135deg,#1db954,#16a34a);color:#fff}
+
+/* PS section */
+body.light .ps-card{background:rgba(255,255,255,.98);border-color:rgba(29,185,84,.2)}
+
+/* FAQ */
+body.light .faq-item{background:rgba(255,255,255,.98);border-color:rgba(29,185,84,.2)}
+body.light .faq-q{color:var(--t)}
+body.light .faq-q:hover{color:#16a34a;background:rgba(29,185,84,.04)}
+body.light .faq-a p{color:rgba(10,31,14,.65)}
+body.light .faq-icon{color:#16a34a}
+
+/* Modal */
+body.light .product-modal{background:#f0f9f2;border-color:rgba(29,185,84,.35)}
+body.light .m-tag{color:#16a34a;background:rgba(29,185,84,.1)}
+body.light .m-title{color:var(--t)}
+body.light .m-pbox{background:rgba(29,185,84,.08);border-color:rgba(29,185,84,.25)}
+body.light .m-pbox .cur{color:#16a34a}
+body.light .m-pbox .num{color:var(--t)}
+body.light .m-info{background:rgba(29,185,84,.07);border-color:rgba(29,185,84,.2)}
+body.light .m-info .lbl{color:#16a34a}
+body.light .m-info .val{color:var(--t)}
+body.light .m-extra-item{background:rgba(29,185,84,.07);color:rgba(10,31,14,.75)}
+body.light .m-chip{background:rgba(29,185,84,.12);color:#166534;border-color:rgba(29,185,84,.3)}
+body.light .m-note{color:rgba(10,31,14,.45)}
+body.light .modal-close{color:rgba(10,31,14,.5);background:rgba(0,0,0,.06)}
+body.light .modal-close:hover{background:rgba(0,0,0,.1);color:var(--t)}
+
+/* Clientes */
+body.light .cliente-card{background:rgba(255,255,255,.95);border-color:rgba(29,185,84,.2)}
+body.light .cliente-name{color:var(--t)}
+body.light .cliente-model{color:#16a34a}
+
+/* Ubicacion */
+body.light .ubic-item{background:rgba(255,255,255,.95);border-color:rgba(29,185,84,.2)}
+body.light .ubic-label{color:#16a34a}
+body.light .ubic-val{color:var(--t)}
+
+/* Footer */
+body.light .footer{background:var(--bg2);border-color:rgba(29,185,84,.25)}
+body.light .footer-copy{color:rgba(10,31,14,.5)}
+body.light .footer-link{color:rgba(10,31,14,.55)}
+body.light .footer-link:hover{color:#16a34a}
+
+/* Misc */
+body.light .device-float{background:#fff;border-color:rgba(29,185,84,.25)}
+body.light .dev-line-d{background:rgba(29,185,84,.25)}
+body.light .dev-app-d{background:rgba(29,185,84,.15)}
+body.light .dev-label{color:#16a34a}
+body.light ::-webkit-scrollbar-thumb{background:rgba(29,185,84,.45)}
+body.light .peru-banner{background:linear-gradient(135deg,rgba(220,38,38,.06) 0%,transparent 40%,transparent 60%,rgba(29,185,84,.06) 100%)}
+
+/* CLIENTES */
+.clientes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;max-width:1000px;margin:0 auto}
+.cliente-card{background:var(--panel);border:1px solid var(--bd);border-radius:var(--rx);overflow:hidden;transition:transform .35s,box-shadow .35s;backdrop-filter:blur(14px)}
+.cliente-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.5);border-color:rgba(29,185,84,.35)}
+.cliente-card img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.cliente-card-body{padding:14px}
+.cliente-name{font-size:.85rem;font-weight:800;color:var(--t);margin-bottom:3px}
+.cliente-modelo{font-size:.75rem;color:var(--green);font-weight:700}
+.cliente-placeholder{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--t3);border:2px dashed var(--bd);border-radius:var(--rx)}
+.placeholder-icon{font-size:3rem;margin-bottom:12px;opacity:.4}
+.cliente-placeholder p{font-size:.9rem;color:var(--t2);font-weight:600}
+body.light .cliente-card{background:rgba(255,255,255,.95)}
+
+/* MUSIC PLAYER */
+#music-player{position:fixed;bottom:24px;left:20px;z-index:99998;display:flex;align-items:center;gap:10px;background:rgba(6,10,6,.85);border:1px solid rgba(29,185,84,.35);border-radius:999px;padding:8px 16px 8px 8px;backdrop-filter:blur(20px);box-shadow:0 8px 32px rgba(0,0,0,.5),0 0 20px rgba(29,185,84,.1);transition:all .3s;cursor:pointer;user-select:none}
+#music-player:hover{border-color:rgba(29,185,84,.6);box-shadow:0 8px 32px rgba(0,0,0,.6),0 0 30px rgba(29,185,84,.2)}
+.mp-btn{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#1db954,#17a348);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .2s;box-shadow:0 4px 12px rgba(29,185,84,.4)}
+#music-player:hover .mp-btn{transform:scale(1.08)}
+.mp-btn svg{width:14px;height:14px;color:#060a06}
+.mp-info{display:flex;flex-direction:column;gap:1px}
+.mp-title{font-size:.68rem;font-weight:800;color:#e8faea;letter-spacing:.3px;white-space:nowrap}
+.mp-sub{font-size:.56rem;font-weight:600;color:rgba(29,185,84,.7);letter-spacing:.5px;text-transform:uppercase}
+.mp-bars{display:flex;align-items:flex-end;gap:2px;height:14px;margin-left:4px}
+.mp-bar{width:3px;background:var(--green);border-radius:2px;transition:height .15s}
+.mp-bar:nth-child(1){animation:bar1 .8s ease-in-out infinite}
+.mp-bar:nth-child(2){animation:bar2 .9s ease-in-out infinite .1s}
+.mp-bar:nth-child(3){animation:bar3 .7s ease-in-out infinite .2s}
+.mp-bar:nth-child(4){animation:bar2 1s ease-in-out infinite .05s}
+@keyframes bar1{0%,100%{height:4px}50%{height:12px}}
+@keyframes bar2{0%,100%{height:8px}50%{height:4px}}
+@keyframes bar3{0%,100%{height:12px}50%{height:6px}}
+#music-player.paused .mp-bar{animation:none;height:4px}
+#music-player.muted .mp-sub::after{content:' · tap para sonido'}
+.mp-mute-hint{position:absolute;bottom:calc(100% + 10px);left:0;background:rgba(29,185,84,.15);border:1px solid rgba(29,185,84,.3);border-radius:10px;padding:6px 12px;font-size:.65rem;font-weight:700;color:var(--green2);white-space:nowrap;backdrop-filter:blur(10px);animation:fadeUp .4s ease;pointer-events:none}
+body.light #music-player{background:rgba(240,249,242,.92);border-color:rgba(29,185,84,.45);box-shadow:0 8px 32px rgba(0,0,0,.12)}
+body.light .mp-title{color:#0a1f0e}
+body.light .mp-sub{color:rgba(22,163,74,.8)}
+
+.btn-cart{width:100%;background:linear-gradient(135deg,#1db954,#17a348) !important;color:#fff !important;border:none !important;padding:12px 14px;border-radius:12px;font-family:'Nunito',sans-serif;font-weight:900;font-size:.85rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:7px;transition:all .3s;box-shadow:0 4px 18px rgba(29,185,84,.45)}
+.btn-cart:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(29,185,84,.6)}
+.btn-cart.added{background:linear-gradient(135deg,#16a34a,#14532d) !important;color:#bbf7d0 !important}
+
+/* ===== CARRITO CSS ===== */
+.cart-nav-btn{position:relative}
+.cart-badge{position:absolute;top:-4px;right:-4px;background:#e63946;color:#fff;border-radius:50%;width:16px;height:16px;font-size:.55rem;font-weight:900;display:none;align-items:center;justify-content:center}
+.cart-badge.show{display:flex}
+.cart-overlay{position:fixed;inset:0;z-index:99997;display:flex;transform:translateX(100%);transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.cart-overlay.open{transform:translateX(0)}
+.cart-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px)}
+.cart-panel{position:absolute;top:0;right:0;bottom:0;width:100%;max-width:480px;background:var(--bg2);display:flex;flex-direction:column;border-left:1px solid var(--bb);z-index:1}
+.cart-header{padding:20px 18px 16px;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.cart-header h2{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:1px;color:var(--t)}
+.cart-close{background:rgba(29,185,84,.08);border:1px solid var(--bd);color:var(--t2);width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.1rem;transition:all .2s}
+.cart-close:hover{background:rgba(230,57,70,.1);color:#e63946}
+.cart-steps{display:flex;padding:14px 18px;gap:0;border-bottom:1px solid var(--bd);flex-shrink:0}
+.cart-step{flex:1;text-align:center;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--t3);position:relative;padding-bottom:8px}
+.cart-step::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--bd);border-radius:1px}
+.cart-step.active{color:var(--green)}
+.cart-step.active::after{background:var(--green)}
+.cart-step.done{color:var(--green2)}
+.cart-step.done::after{background:var(--green2)}
+.cart-body{flex:1;overflow-y:auto;padding:14px 18px}
+.cart-empty{text-align:center;padding:60px 20px;color:var(--t3)}
+.cart-empty-icon{font-size:3rem;margin-bottom:12px}
+.cart-empty p{font-size:.88rem}
+.cart-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd)}
+.cart-item-info{flex:1}
+.cart-item-name{font-size:.88rem;font-weight:800;color:var(--t)}
+.cart-item-sub{font-size:.72rem;color:var(--t3);margin-top:2px}
+.cart-item-price{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--green);flex-shrink:0}
+.cart-item-remove{background:none;border:none;color:var(--t3);cursor:pointer;font-size:1.1rem;padding:4px;border-radius:6px;transition:color .2s}
+.cart-item-remove:hover{color:#e63946}
+.cart-total{display:flex;justify-content:space-between;align-items:center;padding:14px 0 0;margin-top:4px}
+.cart-total-label{font-size:.8rem;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:1px}
+.cart-total-num{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--t)}
+.cart-total-num span{color:var(--green);font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:900;margin-right:3px}
+.cart-footer{padding:14px 18px 32px;border-top:1px solid var(--bd);flex-shrink:0}
+.cart-btn-primary{width:100%;background:linear-gradient(135deg,#1db954,#17a348);color:#fff;border:none;padding:14px;border-radius:11px;font-family:'Nunito',sans-serif;font-weight:900;font-size:.92rem;cursor:pointer;margin-bottom:8px;transition:opacity .2s;display:block}
+.cart-btn-primary:hover{opacity:.9}
+.cart-btn-secondary{width:100%;background:transparent;border:1px solid var(--bd);color:var(--t2);padding:11px;border-radius:11px;font-family:'Nunito',sans-serif;font-weight:700;font-size:.85rem;cursor:pointer;transition:all .2s;display:block}
+.cart-btn-secondary:hover{border-color:var(--bb);color:var(--t)}
+.ship-form{display:flex;flex-direction:column;gap:12px}
+.ship-field{display:flex;flex-direction:column;gap:5px}
+.ship-label{font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--green)}
+.ship-input{background:rgba(29,185,84,.06);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-family:'Nunito',sans-serif;font-size:.9rem;color:var(--t);outline:none;transition:border-color .2s;width:100%}
+.ship-input:focus{border-color:var(--bb)}
+.ship-input::placeholder{color:var(--t3)}
+.ship-note{font-size:.75rem;color:var(--t3);text-align:center;margin-top:4px;line-height:1.5}
+.confirm-screen{text-align:center;padding:30px 0}
+.confirm-icon{font-size:3.5rem;margin-bottom:12px}
+.confirm-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--t);margin-bottom:8px}
+.confirm-sub{font-size:.85rem;color:var(--t2);line-height:1.6}
+body.light .cart-panel{background:#f0f9f2;border-color:rgba(29,185,84,.3)}
+body.light .cart-header h2{color:#0a1f0e}
+body.light .cart-close{color:#0a1f0e}
+body.light .cart-item-name{color:#0a1f0e}
+body.light .cart-total-num{color:#0a1f0e}
+body.light .ship-input{background:#fff;border-color:rgba(29,185,84,.3);color:#0a1f0e}
+body.light .ship-input::placeholder{color:rgba(10,31,14,.35)}
+body.light .cart-btn-secondary{border-color:rgba(29,185,84,.3);color:rgba(10,31,14,.6)}
+</style>
+
+<style>
+@media(max-width:700px){
+.product-card{min-width:0;padding:26px 9px 10px;border-radius:13px;backdrop-filter:none}
+.product-card:hover{transform:none}
+.card-model{font-size:clamp(1.15rem,5vw,1.65rem);overflow-wrap:anywhere}
+.card-brand{letter-spacing:1.5px;font-size:.55rem}
+.card-specs{flex-wrap:wrap;gap:4px}.spec-pill{padding:3px 6px;font-size:.65rem}
+.card-price{font-size:clamp(1.35rem,5.5vw,1.85rem)}
+.card-colors{gap:3px}.color-chip{padding:2px 5px;overflow-wrap:anywhere}
+.product-card .btn-cart,.product-card .btn-consult,.product-card .btn-detail{font-size:.72rem;padding:10px 5px;gap:4px;min-height:40px;white-space:normal}
+.product-card button svg,.product-card a svg{flex-shrink:0;max-width:15px}
+.corner-badge{font-size:.45rem;letter-spacing:.5px}
+}
+@media(prefers-reduced-motion:reduce){.scan-line,.device-float,.badge-dot,.tag-dot{animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="peru-bar"></div>
+
+<!-- NAV -->
+
+<div class="nav-wrap">
+  <nav class="navbar">
+    <a class="nav-logo-area" href="#">
+      <img src="assets/logo.webp" class="nav-logo-svg" alt="Green Apple Peru" style="object-fit:contain;border-radius:6px;mix-blend-mode:screen">
+      <div class="nav-brand"><span>Green Apple</span><small>Peru 🇵🇪</small></div>
+    </a>
+    <div class="nav-sep"></div>
+    <a class="nav-link" href="#sellados">Sellados</a>
+    <a class="nav-link" href="#seminuevos">Exhibición</a>
+    <a class="nav-link" href="#accesorios">Accesorios</a>
+    <a class="nav-link" href="#clientes">Clientes</a>
+    <a class="nav-link" href="#ubicacion">Ubicación</a>
+    <div class="nav-sep"></div>
+    <div class="nav-actions">
+      <a href="https://instagram.com/green.appleperu" target="_blank" class="nav-btn ig">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a href="https://wa.me/51912210496" target="_blank" class="nav-btn wa">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.137.562 4.14 1.534 5.875L0 24l6.299-1.506A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.939 0-3.762-.523-5.328-1.432l-.38-.226-3.739.893.927-3.638-.248-.397A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      </a>
+
+```
+  <button class="nav-btn cart-nav-btn" onclick="openCart()" title="Carrito">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    <span class="cart-badge" id="cart-badge">0</span>
+  </button>
+  <button class="nav-btn" id="theme-toggle" onclick="toggleTheme()" title="Cambiar tema">
+    <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+  </button>
+</div>
+```
+
+  </nav>
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="scan-line"></div>
+  <div class="hero-corner tl"></div><div class="hero-corner tr"></div>
+  <div class="hero-corner bl"></div><div class="hero-corner br"></div>
+  <div class="hero-devices">
+    <div class="device-float d1"><div class="dev-notch"></div><div class="dev-screen-inner"><div class="dev-line-d"></div><div class="dev-line-d s"></div><div class="dev-app-row"><div class="dev-app-d"></div><div class="dev-app-d"></div><div class="dev-app-d"></div></div></div><div class="dev-label">iPhone 16</div></div>
+    <div class="device-float d2"><div class="dev-notch"></div><div class="dev-screen-inner"><div class="dev-line-d"></div><div class="dev-line-d s"></div></div><div class="dev-label">Galaxy</div></div>
+    <div class="device-float d3"><div class="dev-notch"></div><div class="dev-screen-inner"><div class="dev-line-d"></div><div class="dev-line-d s"></div></div><div class="dev-label">Sellado</div></div>
+    <div class="device-float d4"><div class="dev-notch"></div><div class="dev-screen-inner"><div class="dev-line-d"></div></div><div class="dev-label">Pro Max</div></div>
+  </div>
+  <div class="hero-content">
+    <div style="margin:0 auto 24px;display:flex;justify-content:center;animation:fadeUp .7s .1s both">
+      <img src="assets/logo.webp" alt="Green Apple Peru" style="width:140px;height:140px;object-fit:contain;mix-blend-mode:screen;filter:drop-shadow(0 0 20px rgba(29,185,84,.5)) drop-shadow(0 0 50px rgba(29,185,84,.2))">
+    </div>
+    <div class="hero-badge"><span class="badge-dot"></span>Celulares & Accesorios · Lima, Perú</div>
+    <h1 class="hero-title">
+      <span class="green">GREEN APPLE</span><br>
+      <span style="font-size:.65em;letter-spacing:4px"><span class="flag-r">PE</span><span class="flag-w">R</span><span class="flag-r">U</span></span>
+    </h1>
+    <p class="hero-sub">Sellados con garantía de fábrica, seminuevos certificados y accesorios originales. Envíos a todo <strong>Perú</strong>.</p>
+    <div class="hero-cta">
+      <button class="btn-prim" id="btn-sellados">Ver Sellados</button>
+      <button class="btn-sec" id="btn-seminuevos">Ver Exhibición</button>
+      <button class="btn-sec" id="btn-clientes">Ver Clientes</button>
+      <button class="btn-sec" id="btn-ubicacion">📍 Ubicación</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">50<em>+</em></div><div class="stat-label">Modelos</div></div>
+      <div class="stat"><div class="stat-num">12<em>m</em></div><div class="stat-label">Gtía sellados</div></div>
+      <div class="stat"><div class="stat-num">3<em>m</em></div><div class="stat-label">Gtía usados</div></div>
+      <div class="stat"><div class="stat-num">24<em>h</em></div><div class="stat-label">Envío express</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SELLADOS -->
+
+<section class="section" id="sellados">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Nuevos · Caja sellada</div>
+      <h2 class="section-title">Precios de <span class="hl">Sellados</span></h2>
+      <p class="section-sub">Precios de Sellados · Consultá disponibilidad por WhatsApp</p>
+    </div>
+    <div class="product-grid" id="grid-sellados"></div>
+  </div>
+</section>
+
+<!-- SEMINUEVOS -->
+
+<section class="section section-alt" id="seminuevos">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Precios de referencia</div>
+      <h2 class="section-title">Equipos <span class="hl">Exhibición</span></h2>
+      <p class="section-sub">Verificados y certificados · Garantía de 3 meses · Libres</p>
+    </div>
+    <div class="tabs-wrap">
+      <button class="tab-btn active" onclick="filterUsed('all',this)">Todos</button>
+      <button class="tab-btn" onclick="filterUsed('iphone 13',this)">iPhone 13</button>
+      <button class="tab-btn" onclick="filterUsed('iphone 14',this)">iPhone 14</button>
+      <button class="tab-btn" onclick="filterUsed('iphone 15',this)">iPhone 15</button>
+      <button class="tab-btn" onclick="filterUsed('iphone 16',this)">iPhone 16</button>
+      <button class="tab-btn" onclick="filterUsed('iphone 17',this)">iPhone 17</button>
+    </div>
+    <div class="product-grid" id="grid-seminuevos"></div>
+  </div>
+</section>
+
+<!-- ACCESORIOS -->
+
+<section class="section" id="accesorios">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Accesorios</div>
+      <h2 class="section-title">Complementá tu <span class="hl">equipo</span></h2>
+      <p class="section-sub">Cargadores, fundas, auriculares y más</p>
+    </div>
+    <div class="acc-grid" id="acc-grid"></div>
+  </div>
+</section>
+
+<!-- PERU BANNER -->
+
+<div class="peru-banner">
+  <div class="peru-banner-inner">
+    <div class="peru-flag-bar"><div class="flag-stripe r"></div><div class="flag-stripe w"></div><div class="flag-stripe r"></div></div>
+    <h3>🇵🇪 Enviamos a todo Perú</h3>
+    <p>Lima, Arequipa, Cusco, Trujillo y más ciudades. Coordiná tu compra por WhatsApp y recibí tu equipo donde estés.</p>
+    <a href="https://wa.me/51912210496" target="_blank" class="peru-wa-btn">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.137.562 4.14 1.534 5.875L0 24l6.299-1.506A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.939 0-3.762-.523-5.328-1.432l-.38-.226-3.739.893.927-3.638-.248-.397A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Contactar por WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- CLIENTES -->
+
+<section class="section" id="clientes">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Nuestros Clientes</div>
+      <h2 class="section-title">Clientes <span class="hl">Felices</span></h2>
+      <p class="section-sub">La satisfacción de nuestros clientes es nuestra mejor carta de presentación</p>
+    </div>
+    <div class="clientes-grid" id="clientes-grid">
+      <div class="cliente-card reveal">
+        <img src="assets/cliente-1.webp" alt="Cliente 1" loading="lazy" decoding="async">
+      </div>
+      <div class="cliente-card reveal">
+        <img src="assets/cliente-2.webp" alt="Cliente 2" loading="lazy" decoding="async">
+      </div>
+      <div class="cliente-card reveal">
+        <img src="assets/cliente-3.webp" alt="Cliente 3" loading="lazy" decoding="async">
+      </div>
+      <div class="cliente-card reveal">
+        <img src="assets/cliente-4.webp" alt="Cliente 4" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Preguntas</div>
+      <h2 class="section-title">Preguntas <span class="hl">Frecuentes</span></h2>
+    </div>
+    <div class="faq-list" id="faq-list"></div>
+  </div>
+</section>
+
+<!-- UBICACION -->
+
+<section class="section" id="ubicacion">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Encuéntranos</div>
+      <h2 class="section-title">Nuestra <span class="hl">Ubicación</span></h2>
+    </div>
+    <div class="ubicacion-wrap reveal">
+      <div class="ubicacion-info">
+        <div class="ubic-item">
+          <span class="ubic-icon">📍</span>
+          <div>
+            <div class="ubic-label">Dirección</div>
+            <div class="ubic-val">Av. Santiago de Surco 3687</div>
+          </div>
+        </div>
+        <div class="ubic-item">
+          <span class="ubic-icon">🚇</span>
+          <div>
+            <div class="ubic-label">Referencia</div>
+            <div class="ubic-val">Cerca de la estación Ayacucho</div>
+          </div>
+        </div>
+        <div class="ubic-item">
+          <span class="ubic-icon">🕐</span>
+          <div>
+            <div class="ubic-label">Atención</div>
+            <div class="ubic-val">Lun – Sáb · 10:00 am – 8:00 pm</div>
+          </div>
+        </div>
+        <a href="https://maps.google.com/?q=Av.+Santiago+de+Surco+3687,+Lima,+Peru" target="_blank" class="ubic-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Abrir en Google Maps
+        </a>
+      </div>
+      <div class="ubicacion-map">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3900.8!2d-76.9962778!3d-12.1351963!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zLTEyLjEzNTE5NjMsLTc2Ljk5NjI3Nzg!5e0!3m2!1ses!2spe!4v1"
+          width="100%" height="100%" style="border:0;border-radius:14px;filter:grayscale(20%)" allowfullscreen loading="lazy" decoding="async">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+  <div class="footer-logo-area">
+    <img src="assets/logo.webp" alt="Green Apple Peru" class="footer-logo-svg" style="object-fit:contain;mix-blend-mode:screen">
+    <div class="footer-brand"><span class="g">Green Apple</span> <span class="p">Perú</span></div>
+  </div>
+  <p class="footer-tagline">Celulares · Accesorios · Gaming · Lima, Perú 🇵🇪</p>
+  <div class="footer-links">
+    <a href="#sellados" class="footer-link">Sellados</a>
+    <a href="#seminuevos" class="footer-link">Exhibición</a>
+    <a href="#accesorios" class="footer-link">Accesorios</a>
+    <a href="#clientes" class="footer-link">Clientes</a>
+    <a href="#ubicacion" class="footer-link">Ubicación</a>
+    <a href="#faq" class="footer-link">FAQ</a>
+  </div>
+  <div class="footer-social">
+    <a href="https://instagram.com/green.appleperu" target="_blank" class="social-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+    </a>
+    <a href="https://wa.me/51912210496" target="_blank" class="social-btn">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.137.562 4.14 1.534 5.875L0 24l6.299-1.506A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.939 0-3.762-.523-5.328-1.432l-.38-.226-3.739.893.927-3.638-.248-.397A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+    </a>
+  </div>
+  <p class="footer-copy">© 2026 <strong>Green Apple Peru</strong> · Todos los derechos reservados</p>
+  <p class="footer-dev">Desarrollado por 
+    <a href="https://instagram.com/btarratweb" target="_blank" class="dev-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      @btarratweb
+    </a>
+  </p>
+</footer>
+
+<!-- Modal -->
+
+<div class="modal-backdrop" id="modal-backdrop" onclick="closeModal()"></div>
+<div class="product-modal" id="product-modal">
+  <div class="modal-handle"></div>
+  <button class="modal-close" onclick="closeModal()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <div id="modal-body"></div>
+</div>
+
+<!-- IG Toast -->
+
+<!-- MUSIC PLAYER -->
+
+<div id="music-player" class="muted" onclick="toggleMusic()" title="Reproducir / Pausar música">
+  <div class="mp-btn">
+    <svg id="mp-icon-play" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+    <svg id="mp-icon-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+  </div>
+  <div class="mp-info">
+    <span class="mp-title">Romántico 🎵</span>
+    <span class="mp-sub" id="mp-sub-text">toca para activar</span>
+  </div>
+  <div class="mp-bars">
+    <div class="mp-bar"></div>
+    <div class="mp-bar"></div>
+    <div class="mp-bar"></div>
+    <div class="mp-bar"></div>
+  </div>
+</div>
+
+<!-- CARRITO -->
+
+<div class="cart-overlay" id="cart-overlay">
+  <div class="cart-backdrop" onclick="closeCart()"></div>
+  <div class="cart-panel">
+    <div class="cart-header">
+      <h2>🛒 Mi Carrito</h2>
+      <button class="cart-close" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-steps">
+      <div class="cart-step active" id="step-1">Carrito</div>
+      <div class="cart-step" id="step-2">Datos de envío</div>
+      <div class="cart-step" id="step-3">Confirmar</div>
+    </div>
+    <div class="cart-body" id="cart-body"></div>
+    <div class="cart-footer" id="cart-footer"></div>
+  </div>
+</div>
+<div id="ig-toast" style="position:fixed;bottom:28px;right:-340px;z-index:99999;transition:right .6s cubic-bezier(.16,1,.3,1)">
+  <div style="display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,rgba(131,58,180,.92),rgba(193,53,132,.92),rgba(253,88,37,.92));backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:13px 16px;box-shadow:0 12px 40px rgba(131,58,180,.4);min-width:280px">
+    <div style="width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+    </div>
+    <div style="display:flex;flex-direction:column;flex:1;gap:2px">
+      <span style="font-size:.64rem;font-weight:700;color:rgba(255,255,255,.8);text-transform:uppercase;letter-spacing:1px">Seguinos en Instagram</span>
+      <span style="font-size:.9rem;font-weight:900;color:#fff">@green.appleperu</span>
+    </div>
+    <a href="https://instagram.com/green.appleperu" target="_blank" style="background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.75rem;text-decoration:none;white-space:nowrap;flex-shrink:0">Seguir</a>
+  </div>
+</div>
+
+<script>
+const WA = '51912210496'; // ← reemplazar con número real
+
+const sealed_new = [
+  {id:501,brand:'Apple',model:'iPhone 13',storage:'128GB',price:2099,colors:[{name:'Medianoche',bg:'#1a1a2e',text:'#fff'},{name:'Blanco',bg:'#f5f5f0',text:'#333'},{name:'Rojo',bg:'#d60000',text:'#fff'},{name:'Azul',bg:'#3a5f8a',text:'#fff'}]},
+  {id:502,brand:'Apple',model:'iPhone 14',storage:'128GB',price:2450,colors:[{name:'Medianoche',bg:'#1a1a2e',text:'#fff'},{name:'Blanco estrella',bg:'#f5f5f0',text:'#333'},{name:'Rojo',bg:'#d60000',text:'#fff'},{name:'Azul',bg:'#3a5f8a',text:'#fff'}]},
+  {id:503,brand:'Apple',model:'iPhone 15',storage:'128GB',price:2650,colors:[{name:'Rosa',bg:'#f4c2c2',text:'#333'},{name:'Amarillo',bg:'#f9e4b7',text:'#333'},{name:'Verde',bg:'#b5d8cc',text:'#333'},{name:'Negro',bg:'#1a1a2e',text:'#fff'}]},
+  {id:504,brand:'Apple',model:'iPhone 16',storage:'128GB',price:2999,colors:[{name:'Ultramarino',bg:'#3a4f7a',text:'#fff'},{name:'Blanco',bg:'#f5f5f0',text:'#333'},{name:'Negro',bg:'#1a1a1a',text:'#fff'},{name:'Teal',bg:'#2a7c6f',text:'#fff'}]},
+  {id:505,brand:'Apple',model:'iPhone 17',storage:'256GB',price:3999,colors:[{name:'Negro',bg:'#1a1a1a',text:'#fff'},{name:'Blanco',bg:'#f5f5f0',text:'#333'},{name:'Azul',bg:'#3a5f8a',text:'#fff'}],sale:true,saleLabel:'NUEVO'},
+  {id:506,brand:'Apple',model:'iPhone 17 Air',storage:'256GB',price:4299,colors:[{name:'Negro',bg:'#1a1a1a',text:'#fff'},{name:'Blanco',bg:'#f5f5f0',text:'#333'}],sale:true,saleLabel:'NUEVO'},
+  {id:507,brand:'Apple',model:'iPhone 17 Pro',storage:'256GB',price:5200,colors:[{name:'Titanio negro',bg:'#2c2c2e',text:'#fff'},{name:'Titanio blanco',bg:'#e8e8e8',text:'#333'}],sale:true,saleLabel:'NUEVO'},
+  {id:508,brand:'Apple',model:'iPhone 17 Pro Max',storage:'256GB',price:5599,colors:[{name:'Titanio negro',bg:'#2c2c2e',text:'#fff'},{name:'Titanio blanco',bg:'#e8e8e8',text:'#333'}],sale:true,saleLabel:'NUEVO'},
+  {id:509,brand:'Apple',model:'iPhone 17 Pro Max',storage:'512GB',price:5999,colors:[{name:'Titanio negro',bg:'#2c2c2e',text:'#fff'},{name:'Titanio blanco',bg:'#e8e8e8',text:'#333'}],sale:true,saleLabel:'NUEVO'},
+  {id:510,brand:'Apple',model:'iPhone 17 Pro Max',storage:'1TB',price:7200,colors:[{name:'Titanio negro',bg:'#2c2c2e',text:'#fff'},{name:'Titanio blanco',bg:'#e8e8e8',text:'#333'}],sale:true,saleLabel:'NUEVO'},
+  {id:511,brand:'Apple',model:'iPhone 17 Pro Max',storage:'2TB',price:8500,colors:[{name:'Titanio negro',bg:'#2c2c2e',text:'#fff'},{name:'Titanio blanco',bg:'#e8e8e8',text:'#333'}],sale:true,saleLabel:'NUEVO'},
+];
+const exhibicion = [
+  {id:101,brand:'Apple',model:'iPhone 13',storage:'128GB',price:1650,colors:[{name:'Medianoche',bg:'#1a1a2e',text:'#fff'},{name:'Blanco',bg:'#f5f5f0',text:'#333'},{name:'Rojo',bg:'#d60000',text:'#fff'},{name:'Azul',bg:'#3a5f8a',text:'#fff'}]},
+  {id:102,brand:'Apple',model:'iPhone 13',storage:'256GB',price:1890,colors:[{name:'Medianoche',bg:'#1a1a2e',text:'#fff'},{name:'Blanco',bg:'#f5f5f0',text:'#333'},{name:'Rojo',bg:'#d60000',text:'#fff'}]},
+  {id:103,brand:'Apple',model:'iPhone 13 Pro',storage:'128GB',price:2100,colors:[{name:'Grafito',bg:'#3a3a3c',text:'#fff'},{name:'Plata',bg:'#e0e0e0',text:'#333'},{name:'Sierra Blue',bg:'#7ba7bc',text:'#fff'}]},
+  {id:104,brand:'Apple',model:'iPhone 13 Pro',storage:'256GB',price:2200,colors:[{name:'Grafito',bg:'#3a3a3c',text:'#fff'},{name:'Plata',bg:'#e0e0e0',text:'#333'},{name:'Sierra Blue',bg:'#7ba7bc',text:'#fff'}]},
+  {id:105,brand:'Apple',model:'iPhone 13 Pro Max',storage:'128GB',price:2400,colors:[{name:'Grafito',bg:'#3a3a3c',text:'#fff'},{name:'Plata',bg:'#e0e0e0',text:'#333'}]},
+  {id:106,brand:'Apple',model:'iPhone 13 Pro Max',storage:'256GB',price:2550,colors:[{name:'Grafito',bg:'#3a3a3c',text:'#fff'},{name:'Plata',bg:'#e0e0e0',text:'#333'}]},
+  {id:107,brand:'Apple',model:'iPhone 14',storage:'128GB',price:1890,colors:[{name:'Medianoche',bg:'#1a1a2e',text:'#fff'},{name:'Blanco estrella',bg:'#f5f5f0',text:'#333'},{name:'Rojo',bg:'#d60000',text:'#fff'},{name:'Azul',bg:'#3a5f8a',text:'#fff'}]},
+  {id:108,brand:'Apple',model:'iPhone 14 Pro',storage:'128GB',price:2400,colors:[{name:'Morado oscuro',bg:'#3b2f4a',text:'#fff'},{name:'Plata',bg:'#e0e0e0',text:'#333'},{name:'Oro',bg:'#c9a84c',text:'#333'}]},
+  {id:109,brand:'Apple',model:'iPhone 14 Pro',storage:'256GB',price:2550,colors:[{name:'Morado oscuro',bg:'#3b2f4a',text:'#fff'},{name:'Plata',bg:'#e0e0e0',text:'#333'},{name:'Oro',bg:'#c9a84c',text:'#333'}]},
+  {id:110,brand:'Apple',model:'iPhone 14 Pro Max',storage:'128GB',price:2799,colors:[{name:'Morado oscuro',bg:'#3b2f4a',text:'#fff'},{name:'Plata',bg:'#e0e0e0',text:'#333'}]},
+  {id:111,brand:'Apple',model:'iPhone 14 Pro Max',storage:'256GB',price:2899,colors:[{name:'Morado oscuro',bg:'#3b2f4a',text:'#fff'},{name:'Plata',bg:'#e0e0e0',text:'#333'}]},
+  {id:112,brand:'Apple',model:'iPhone 15',storage:'128GB',price:2200,colors:[{name:'Rosa',bg:'#f4c2c2',text:'#333'},{name:'Amarillo',bg:'#f9e4b7',text:'#333'},{name:'Verde',bg:'#b5d8cc',text:'#333'},{name:'Negro',bg:'#1a1a2e',text:'#fff'}]},
+  {id:113,brand:'Apple',model:'iPhone 15',storage:'256GB',price:2400,colors:[{name:'Rosa',bg:'#f4c2c2',text:'#333'},{name:'Amarillo',bg:'#f9e4b7',text:'#333'},{name:'Verde',bg:'#b5d8cc',text:'#333'}]},
+  {id:114,brand:'Apple',model:'iPhone 15 Plus',storage:'128GB',price:2399,colors:[{name:'Rosa',bg:'#f4c2c2',text:'#333'},{name:'Amarillo',bg:'#f9e4b7',text:'#333'},{name:'Verde',bg:'#b5d8cc',text:'#333'}]},
+  {id:115,brand:'Apple',model:'iPhone 15 Pro',storage:'128GB',price:2799,colors:[{name:'Titanio negro',bg:'#2c2c2e',text:'#fff'},{name:'Titanio blanco',bg:'#e8e8e8',text:'#333'},{name:'Titanio azul',bg:'#5c7c98',text:'#fff'}]},
+  {id:116,brand:'Apple',model:'iPhone 15 Pro',storage:'256GB',price:2950,colors:[{name:'Titanio negro',bg:'#2c2c2e',text:'#fff'},{name:'Titanio blanco',bg:'#e8e8e8',text:'#333'}]},
+  {id:117,brand:'Apple',model:'iPhone 15 Pro Max',storage:'256GB',price:3300,colors:[{name:'Titanio negro',bg:'#2c2c2e',text:'#fff'},{name:'Titanio blanco',bg:'#e8e8e8',text:'#333'}]},
+  {id:118,brand:'Apple',model:'iPhone 15 Pro Max',storage:'512GB',price:3500,colors:[{name:'Titanio negro',bg:'#2c2c2e',text:'#fff'},{name:'Titanio blanco',bg:'#e8e8e8',text:'#333'}]},
+  {id:119,brand:'Apple',model:'iPhone 16',storage:'128GB',price:2700,colors:[{name:'Ultramarino',bg:'#3a4f7a',text:'#fff'},{name:'Blanco',bg:'#f5f5f0',text:'#333'},{name:'Negro',bg:'#1a1a1a',text:'#fff'},{name:'Teal',bg:'#2a7c6f',text:'#fff'}]},
+  {id:120,brand:'Apple',model:'iPhone 16 Pro',storage:'128GB',price:3300,colors:[{name:'Titanio desierto',bg:'#c8b89a',text:'#333'},{name:'Titanio negro',bg:'#2c2c2e',text:'#fff'},{name:'Titanio blanco',bg:'#e8e8e8',text:'#333'}]},
+  {id:121,brand:'Apple',model:'iPhone 16 Pro',storage:'256GB',price:3500,colors:[{name:'Titanio desierto',bg:'#c8b89a',text:'#333'},{name:'Titanio negro',bg:'#2c2c2e',text:'#fff'}]},
+  {id:122,brand:'Apple',model:'iPhone 16 Pro Max',storage:'256GB',price:3999,colors:[{name:'Titanio desierto',bg:'#c8b89a',text:'#333'},{name:'Titanio negro',bg:'#2c2c2e',text:'#fff'}],sale:true,saleLabel:'MÁS VENDIDO'},
+  {id:123,brand:'Apple',model:'iPhone 17',storage:'256GB',price:3500,colors:[{name:'Negro',bg:'#1a1a1a',text:'#fff'},{name:'Blanco',bg:'#f5f5f0',text:'#333'},{name:'Azul',bg:'#3a5f8a',text:'#fff'}],sale:true,saleLabel:'NUEVO'},
+  {id:124,brand:'Apple',model:'iPhone 17 Pro',storage:'256GB',price:4500,colors:[{name:'Titanio negro',bg:'#2c2c2e',text:'#fff'},{name:'Titanio blanco',bg:'#e8e8e8',text:'#333'}],sale:true,saleLabel:'NUEVO'},
+  {id:125,brand:'Apple',model:'iPhone 17 Pro Max',storage:'256GB',price:5200,colors:[{name:'Titanio negro',bg:'#2c2c2e',text:'#fff'},{name:'Titanio blanco',bg:'#e8e8e8',text:'#333'}],sale:true,saleLabel:'NUEVO'},
+];
+const used = [];
+const accessories = [
+  {id:1,title:'Cable Cargador Original',type:'Cargador',priceUsd:100,promo:'Con iPhone S/ 100'},
+  {id:2,title:'Cubo Cargador Original',type:'Cargador',priceUsd:150,promo:null},
+  {id:3,title:'Cubo + Cable Original',type:'Cargador',priceUsd:190,promo:null},
+  {id:4,title:'AirPods Pro 2da Generación',type:'Auriculares',priceUsd:250,promo:'Con iPhone solo S/ 100'},
+  {id:5,title:'Battery Pack',type:'Batería',priceUsd:180,promo:'Con iPhone solo S/ 100'},
+];
+const faqs = [
+  {q:'¿Los celulares sellados tienen garantía?',a:'Sí, todos los equipos sellados cuentan con garantía de fábrica de 12 meses. Los seminuevos tienen garantía de 3 meses por nuestra parte.'},
+  {q:'¿Hacen envíos a todo Perú?',a:'Sí, enviamos a todo el Perú. Lima, Arequipa, Cusco, Trujillo y más. El costo varía según el destino.'},
+  {q:'¿Puedo pagar en cuotas?',a:'Aceptamos transferencia, efectivo y tarjetas. Consultanos para las opciones disponibles.'},
+  {q:'¿Los celulares son libres?',a:'Todos nuestros equipos son liberados y funcionan con cualquier operador en Perú y el mundo.'},
+  {q:'¿Cómo sé que un seminuevo está en buen estado?',a:'Cada seminuevo pasa por una revisión técnica de pantalla, batería, cámaras y conectores.'},
+];
+
+const waIconSVG = `<svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.137.562 4.14 1.534 5.875L0 24l6.299-1.506A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.939 0-3.762-.523-5.328-1.432l-.38-.226-3.739.893.927-3.638-.248-.397A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>`;
+
+function waLink(msg) { return `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`; }
+
+function buildCard(p, type) {
+  const msg = `Hola! Me interesa el ${p.brand} ${p.model} ${p.storage}. ¿Está disponible?`;
+  const priceStr = p.price ? `<div class="card-price"><span class="price-cur">S/</span>${p.price.toLocaleString()}</div>` : '';
+  return `<div class="product-card reveal" onclick="openModal(${p.id},'${type}')">
+    ${p.sale ? `<div class="sale-tag"><span class="tag-dot"></span>${p.saleLabel}</div>` : ''}
+    <div class="corner-badge ${type}">${type==='sellado'?'SELLADO':type==='exhibicion'?'EXHIB.':'SEMI'}</div>
+    <div class="card-body">
+      <div class="card-brand">${p.brand}</div>
+      <div class="card-model">${p.model.replace(p.brand+' ','')}</div>
+      <div class="card-specs"><span class="spec-pill">${p.storage}</span></div>
+      ${priceStr}
+      <div class="card-colors">${p.colors.map(c=>`<span class="color-chip" style="background:${c.bg};color:${c.text}">${c.name}</span>`).join('')}</div>
+      <button class="btn-cart" id="cart-btn-${p.id}" onclick="event.stopPropagation();addToCart(${p.id},'${type}')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Agregar al carrito
+      </button>
+      <a href="${waLink(msg)}" target="_blank" class="btn-consult" onclick="event.stopPropagation()">${waIconSVG} Consultar</a>
+      <button class="btn-detail" onclick="event.stopPropagation();openModal(${p.id},'${type}')">
+        <span>Ver Detalles</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+  </div>`;
+}
+
+function renderSealed() { document.getElementById('grid-sellados').innerHTML = sealed_new.map(p=>buildCard(p,'sellado')).join(''); observeReveal(); }
+function renderUsed(f='all') {
+  const list = f==='all' ? exhibicion : f==='outlet' ? exhibicion.filter(p=>p.sale) : exhibicion.filter(p=>p.model.toLowerCase().includes(f));
+  document.getElementById('grid-seminuevos').innerHTML = list.length ? list.map(p=>buildCard(p,'exhibicion')).join('') : `<div class="empty"><div class="empty-icon">📦</div><h3>Sin resultados</h3></div>`;
+  observeReveal();
+}
+function filterUsed(f, btn) {
+  document.querySelectorAll('.tabs-wrap .tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); renderUsed(f);
+}
+function renderAccessories() {
+  document.getElementById('acc-grid').innerHTML = accessories.map(a=>`
+    <div class="acc-card reveal" onclick="openAccModal(${a.id})">
+      <div class="acc-type">${a.type}</div>
+      <div class="acc-title">${a.title}</div>
+      <div class="acc-usd"><span>S/</span>${a.priceUsd}</div>
+      ${a.promo ? `<div class="acc-promo">🎁 ${a.promo}</div>` : ''}
+      <button class="acc-btn">Consultar →</button>
+    </div>`).join('');
+  observeReveal();
+}
+
+function renderFAQ() {
+  document.getElementById('faq-list').innerHTML = faqs.map((f,i) => `
+    <div class="faq-item reveal" id="faq-${i}">
+      <button class="faq-q" onclick="toggleFAQ(${i})">${f.q}
+        <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </button>
+      <div class="faq-a"><p>${f.a}</p></div>
+    </div>`).join('');
+}
+function toggleFAQ(i) { document.getElementById('faq-'+i).classList.toggle('open'); }
+
+function openModal(id, type) {
+  const p = [...sealed_new,...exhibicion,...used].find(x=>x.id===id); if(!p) return;
+  const msg = `Hola! Me interesa el ${p.brand} ${p.model} ${p.storage} (${type}). ¿Está disponible?`;
+  document.getElementById('modal-body').innerHTML = `
+    <div class="m-tag">${p.brand} · ${type==='sellado'?'SELLADO':type==='exhibicion'?'EXHIBICIÓN':'SEMINUEVO'}</div>
+    <h2 class="m-title">${p.model}</h2>
+    <div class="m-chips"><span class="m-chip">${p.storage}</span></div>
+    ${p.price ? `<div class="m-prices" style="margin:14px 0"><div class="m-pbox"><div class="cur">Precio</div><div class="num">S/ ${p.price.toLocaleString()}</div></div></div>` : ''}
+    <div class="m-grid">
+      <div class="m-info"><div class="lbl">Marca</div><div class="val">${p.brand}</div></div>
+      <div class="m-info"><div class="lbl">Almacenamiento</div><div class="val">${p.storage}</div></div>
+      <div class="m-info"><div class="lbl">Estado</div><div class="val">${type==='sellado'?'Sellado · Gtía 12m':type==='exhibicion'?'Exhibición':'Seminuevo · Gtía 3m'}</div></div>
+    </div>
+    <div class="m-colors">${p.colors.map(c=>`<span class="m-cc" style="background:${c.bg};color:${c.text}">${c.name}</span>`).join('')}</div>
+    <div class="m-extras">
+      ${type==='sellado'?'<div class="m-extra-item">✅ Garantía de fábrica 12 meses</div>':type==='exhibicion'?'<div class="m-extra-item">🏷️ Precio de exhibición</div>':'<div class="m-extra-item">🔧 Garantía de 3 meses</div>'}
+      <div class="m-extra-item">📱 Puedes dejar tu iPhone como forma de pago</div>
+      <div class="m-extra-item">💳 Tarjeta de crédito disponible</div>
+      <div class="m-extra-item">🇵🇪 Envíos a todo Perú</div>
+    </div>
+    <a href="${waLink(msg)}" class="m-wa" target="_blank">${waIconSVG} Consultar por WhatsApp</a>
+    <p class="m-note">Respondemos en menos de 24 hs · Envíos a todo Perú 🇵🇪</p>`;
+  document.getElementById('product-modal').classList.add('open');
+  document.getElementById('modal-backdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function openAccModal(id) {
+  const a = accessories.find(x=>x.id===id); if(!a) return;
+  const msg = `Hola! Me interesa: ${a.title}. ¿Está disponible?`;
+  document.getElementById('modal-body').innerHTML = `
+    <div class="m-tag">${a.type}</div>
+    <h2 class="m-title">${a.title}</h2>
+    <div class="m-prices" style="margin-top:16px">
+      <div class="m-pbox"><div class="cur">Precio</div><div class="num">S/ ${a.priceUsd}</div></div>
+    </div>
+    ${a.promo ? `<div style="background:rgba(29,185,84,.1);border:1px solid var(--bb);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:.85rem;font-weight:700;color:var(--green2)">🎁 ${a.promo}</div>` : ''}
+    <a href="${waLink(msg)}" class="m-wa" target="_blank" style="margin-top:4px">${waIconSVG} Consultar por WhatsApp</a>
+    <p class="m-note">Respondemos en menos de 24 hs</p>`;
+  document.getElementById('product-modal').classList.add('open');
+  document.getElementById('modal-backdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('product-modal').classList.remove('open');
+  document.getElementById('modal-backdrop').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function observeReveal() {
+  const obs = new IntersectionObserver(e => {
+    e.forEach(x => { if(x.isIntersecting){ x.target.classList.add('show'); obs.unobserve(x.target); } });
+  }, {threshold:.07});
+  document.querySelectorAll('.reveal:not(.show)').forEach(el => obs.observe(el));
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  renderSealed(); renderUsed(); renderAccessories(); renderFAQ(); observeReveal();
+  document.getElementById('btn-sellados').onclick = () => document.getElementById('sellados').scrollIntoView({behavior:'smooth',block:'start'});
+  document.getElementById('btn-seminuevos').onclick = () => document.getElementById('seminuevos').scrollIntoView({behavior:'smooth',block:'start'});
+  document.getElementById('btn-clientes').onclick = () => document.getElementById('clientes').scrollIntoView({behavior:'smooth',block:'start'});
+  document.getElementById('btn-ubicacion').onclick = () => document.getElementById('ubicacion').scrollIntoView({behavior:'smooth',block:'start'});
+  const toast = document.getElementById('ig-toast');
+  setTimeout(() => { toast.style.right = '20px'; }, 2200);
+  setTimeout(() => { toast.style.right = '-340px'; }, 7000);
+});
+
+function applyTheme(isLight){
+  document.body.classList.toggle('light', isLight);
+  document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
+  document.documentElement.style.background = isLight ? '#f0f9f2' : '';
+  document.body.style.background = isLight ? '#f0f9f2' : '';
+  const moon = document.getElementById('icon-moon');
+  const sun = document.getElementById('icon-sun');
+  if(moon) moon.style.display = isLight ? 'none' : '';
+  if(sun) sun.style.display = isLight ? '' : 'none';
+}
+function toggleTheme(){
+  const isLight = !document.body.classList.contains('light');
+  applyTheme(isLight);
+  localStorage.setItem('theme', isLight ? 'light' : 'dark');
+}
+// Restore saved theme or use system preference
+(function(){
+  const saved = localStorage.getItem('theme');
+  const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+  const useLight = saved === 'light' || (!saved && prefersLight);
+  applyTheme(useLight);
+})();
+
+// MUSIC PLAYER
+(function(){
+  var audio = null;
+  var ready = false;
+
+  function getUI(){
+    return {
+      player: document.getElementById('music-player'),
+      play:   document.getElementById('mp-icon-play'),
+      pause:  document.getElementById('mp-icon-pause'),
+      sub:    document.getElementById('mp-sub-text')
+    };
+  }
+
+  function setPlaying(isPlaying){
+    var ui = getUI();
+    if(!ui.player) return;
+    if(isPlaying){
+      ui.player.classList.remove('paused','muted');
+      ui.play.style.display  = 'none';
+      ui.pause.style.display = '';
+      ui.sub.textContent     = 'sonando ahora';
+    } else {
+      ui.player.classList.add('paused');
+      ui.player.classList.remove('muted');
+      ui.play.style.display  = '';
+      ui.pause.style.display = 'none';
+      ui.sub.textContent     = 'pausado';
+    }
+  }
+
+  function initAudio(){
+    if(audio) return;
+    audio = new Audio('assets/musica.mp3');
+    audio.volume = 0.4;
+    audio.loop   = true;
+  }
+
+  window.toggleMusic = function(){
+    initAudio();
+    if(audio.paused){
+      audio.play().then(function(){ setPlaying(true); }).catch(function(){
+        var ui = getUI();
+        if(ui.sub) ui.sub.textContent = 'tocá el botón ▶';
+      });
+    } else {
+      audio.pause();
+      setPlaying(false);
+    }
+  };
+
+  // Solo preparar el audio, sin intentar autoplay (iOS lo bloquea)
+  document.addEventListener('DOMContentLoaded', function(){
+    // No hacer autoplay, esperar tap del usuario en el botón
+    var ui = getUI();
+    if(ui.sub) ui.sub.textContent = 'tocá para escuchar';
+    if(ui.player) ui.player.classList.add('paused');
+  });
+})();
+
+
+// ===== SISTEMA DE CARRITO =====
+var cart = [];
+var cartStep = 1;
+
+function addToCart(id, type) {
+  var p = [...sealed_new,...exhibicion,...used].find(function(x){ return x.id===id; });
+  if(!p) return;
+  var exists = cart.find(function(x){ return x.id===id && x.type===type; });
+  if(exists){ exists.qty = (exists.qty||1) + 1; }
+  else { cart.push({id:p.id, brand:p.brand, model:p.model, storage:p.storage, price:p.price||0, type:type, qty:1}); }
+  updateCartBadge();
+  var btn = document.getElementById('cart-btn-'+id);
+  if(btn){ btn.classList.add('added'); btn.innerHTML = '✓ Agregado'; setTimeout(function(){ btn.classList.remove('added'); btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> Agregar al carrito'; }, 1500); }
+  openCart();
+}
+
+function removeFromCart(idx) {
+  cart.splice(idx, 1);
+  updateCartBadge();
+  renderCartStep();
+}
+
+function updateCartBadge() {
+  var badge = document.getElementById('cart-badge');
+  var total = cart.reduce(function(s,x){ return s+(x.qty||1); }, 0);
+  badge.textContent = total;
+  if(total > 0) badge.classList.add('show'); else badge.classList.remove('show');
+}
+
+function openCart() {
+  cartStep = 1;
+  document.getElementById('cart-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  renderCartStep();
+}
+
+function closeCart() {
+  document.getElementById('cart-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function setCartStep(s) {
+  cartStep = s;
+  ['step-1','step-2','step-3'].forEach(function(id,i){
+    var el = document.getElementById(id);
+    el.classList.remove('active','done');
+    if(i+1 === s) el.classList.add('active');
+    else if(i+1 < s) el.classList.add('done');
+  });
+}
+
+function getCartTotal() {
+  return cart.reduce(function(s,x){ return s + (x.price*(x.qty||1)); }, 0);
+}
+
+function renderCartStep() {
+  setCartStep(cartStep);
+  var body = document.getElementById('cart-body');
+  var footer = document.getElementById('cart-footer');
+
+  if(cartStep === 1) {
+    // PASO 1: lista de productos
+    if(cart.length === 0) {
+      body.innerHTML = '<div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>Tu carrito está vacío</p></div>';
+      footer.innerHTML = '<button class="cart-btn-secondary" onclick="closeCart()">Seguir comprando</button>';
+      return;
+    }
+    var items = cart.map(function(item, i){
+      var label = item.type==='sellado'?'Sellado':item.type==='exhibicion'?'Exhibición':'Seminuevo';
+      return '<div class="cart-item">'
+        + '<div class="cart-item-info">'
+        + '<div class="cart-item-name">'+item.brand+' '+item.model+'</div>'
+        + '<div class="cart-item-sub">'+item.storage+' · '+label+(item.qty>1?' · x'+item.qty:'')+'</div>'
+        + '</div>'
+        + (item.price ? '<div class="cart-item-price">S/ '+(item.price*(item.qty||1)).toLocaleString()+'</div>' : '')
+        + '<button class="cart-item-remove" onclick="removeFromCart('+i+')">🗑</button>'
+        + '</div>';
+    }).join('');
+    var total = getCartTotal();
+    body.innerHTML = items + (total>0 ? '<div class="cart-total"><span class="cart-total-label">Total estimado</span><span class="cart-total-num"><span>S/</span>'+total.toLocaleString()+'</span></div>' : '');
+    footer.innerHTML = '<button class="cart-btn-primary" onclick="cartStep=2;renderCartStep()">Continuar con el envío →</button>'
+      + '<button class="cart-btn-secondary" onclick="closeCart()">Seguir comprando</button>';
+
+  } else if(cartStep === 2) {
+    // PASO 2: datos de envío
+    body.innerHTML = '<div class="ship-form">'
+      + '<div class="ship-field"><label class="ship-label">Nombre completo</label><input class="ship-input" id="ship-nombre" type="text" placeholder="Tu nombre completo"></div>'
+      + '<div class="ship-field"><label class="ship-label">Teléfono / WhatsApp</label><input class="ship-input" id="ship-tel" type="tel" placeholder="Ej: 999 999 999"></div>'
+      + '<div class="ship-field"><label class="ship-label">Dirección</label><input class="ship-input" id="ship-dir" type="text" placeholder="Calle, número, referencia"></div>'
+      + '<div class="ship-field"><label class="ship-label">Distrito</label><input class="ship-input" id="ship-dist" type="text" placeholder="Ej: Miraflores, San Isidro..."></div>'
+      + '<p class="ship-note">📦 El costo y tiempo de envío se coordina por WhatsApp</p>'
+      + '</div>';
+    footer.innerHTML = '<button class="cart-btn-primary" onclick="submitOrder()">Confirmar pedido por WhatsApp →</button>'
+      + '<button class="cart-btn-secondary" onclick="cartStep=1;renderCartStep()">← Volver al carrito</button>';
+
+  } else if(cartStep === 3) {
+    body.innerHTML = '<div class="confirm-screen">'
+      + '<div class="confirm-icon">✅</div>'
+      + '<div class="confirm-title">¡Pedido enviado!</div>'
+      + '<p class="confirm-sub">Tu consulta fue enviada por WhatsApp.<br>Te responderemos a la brevedad 🇵🇪</p>'
+      + '</div>';
+    footer.innerHTML = '<button class="cart-btn-primary" onclick="closeCart();cart=[];updateCartBadge();">Cerrar</button>';
+  }
+}
+
+function submitOrder() {
+  var nombre = (document.getElementById('ship-nombre')||{}).value||'';
+  var tel    = (document.getElementById('ship-tel')||{}).value||'';
+  var dir    = (document.getElementById('ship-dir')||{}).value||'';
+  var dist   = (document.getElementById('ship-dist')||{}).value||'';
+  if(!nombre.trim()||!tel.trim()||!dir.trim()||!dist.trim()){
+    alert('Por favor completá todos los campos'); return;
+  }
+  var items = cart.map(function(x){
+    return '• '+x.brand+' '+x.model+' '+x.storage+' ('+( x.type==='sellado'?'Sellado':x.type==='exhibicion'?'Exhibición':'Seminuevo' )+')'+(x.qty>1?' x'+x.qty:'')+(x.price?' - S/'+( x.price*(x.qty||1)).toLocaleString():'');
+  }).join('%0A');
+  var total = getCartTotal();
+  var msg = 'Hola! Quiero hacer un pedido 🛒%0A%0A'
+    + '*Productos:*%0A'+items+'%0A%0A'
+    + (total>0?'*Total estimado:* S/'+total.toLocaleString()+'%0A%0A':'')
+    + '*Datos de envío:*%0A'
+    + '• Nombre: '+nombre+'%0A'
+    + '• Teléfono: '+tel+'%0A'
+    + '• Dirección: '+dir+'%0A'
+    + '• Distrito: '+dist+'%0A%0A'
+    + 'Por favor confirmar disponibilidad y costo de envío. ¡Gracias!';
+  window.open('https://wa.me/'+WA+'?text='+msg, '_blank');
+  cartStep = 3;
+  renderCartStep();
+}
+
+</script>
+
+</body>
+</html>
