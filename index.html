@@ -750,6 +750,50 @@ body.light .cart-btn-secondary{border-color:rgba(29,185,84,.3);color:rgba(10,31,
 }
 @media(prefers-reduced-motion:reduce){.scan-line,.device-float,.badge-dot,.tag-dot{animation:none!important}}
 </style>
+<style>
+/* Navidad */
+.hero-christmas-lights{
+  position:absolute;
+  top:84px;
+  left:0;
+  width:100%;
+  height:18px;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 12px 8px,#ffd77d 2px,rgba(255,215,125,.5) 3px,transparent 8px) 0 0 / 72px 18px repeat-x,
+    radial-gradient(ellipse at 36px 11px,#f28186 2px,rgba(242,129,134,.48) 3px,transparent 8px) 0 0 / 72px 18px repeat-x,
+    radial-gradient(ellipse at 60px 8px,#8bf1a6 2px,rgba(139,241,166,.5) 3px,transparent 8px) 0 0 / 72px 18px repeat-x;
+}
+.hero-christmas-lights::before{
+  content:'';
+  position:absolute;
+  inset:1px 0 auto;
+  height:7px;
+  background:radial-gradient(ellipse 36px 8px at 36px -1px,transparent 88%,#598467 92%,transparent 100%) 0 0 / 72px 8px repeat-x;
+}
+.hero .hero-glow{
+  background:
+    radial-gradient(ellipse at 34% 34%,rgba(239,183,77,.16),transparent 52%),
+    radial-gradient(ellipse at 70% 60%,rgba(29,185,84,.18),transparent 54%);
+}
+.hero-christmas-greeting{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  margin:0 0 13px;
+  color:#f5cf83;
+  font-size:.76rem;
+  font-weight:900;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+body.light .hero-christmas-greeting{color:#79500f}
+.hero-christmas-greeting span{color:#ce9a38;font-size:1rem}
+@media(max-width:700px){
+  .hero-christmas-lights{top:76px}
+}
+</style>
 </head>
 <body>
 
@@ -794,6 +838,7 @@ body.light .cart-btn-secondary{border-color:rgba(29,185,84,.3);color:rgba(10,31,
 <!-- HERO -->
 
 <section class="hero">
+  <div class="hero-christmas-lights" aria-hidden="true"></div>
   <div class="hero-grid"></div>
   <div class="hero-glow"></div>
   <div class="scan-line"></div>
@@ -809,6 +854,7 @@ body.light .cart-btn-secondary{border-color:rgba(29,185,84,.3);color:rgba(10,31,
     <div style="margin:0 auto 24px;display:flex;justify-content:center;animation:fadeUp .7s .1s both">
       <img src="assets/logo.webp" alt="Green Apple Peru" style="width:140px;height:140px;object-fit:contain;mix-blend-mode:screen;filter:drop-shadow(0 0 20px rgba(29,185,84,.5)) drop-shadow(0 0 50px rgba(29,185,84,.2))">
     </div>
+    <p class="hero-christmas-greeting"><span aria-hidden="true">✦</span> ¡Feliz Navidad! <span aria-hidden="true">✦</span></p>
     <div class="hero-badge"><span class="badge-dot"></span>Celulares & Accesorios · Lima, Perú</div>
     <h1 class="hero-title">
       <span class="green">GREEN APPLE</span><br>
