@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -327,6 +327,30 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
 </style>
 <style>
 .workspace{max-width:1000px;margin:auto;padding:24px 16px}.workspace h1{margin-bottom:16px}.workspace select,dialog select,dialog input{background:#18231f;color:#fff;padding:9px;border:1px solid #486054;border-radius:7px}.entry{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:15px 0;border-bottom:1px solid var(--border)}.entry strong{flex:1 1 210px}.workspace button,dialog button{background:#224632;color:white;border:1px solid #477054;border-radius:7px;padding:8px;cursor:pointer}dialog{margin:auto;padding:20px;width:min(430px,95vw);background:#102019;color:white;border:1px solid #477054;border-radius:12px;max-height:90vh;overflow:auto}dialog::backdrop{background:#0009}dialog label{display:grid;gap:4px;margin:10px 0}dialog input,dialog select{width:100%}#notice{margin:10px 0;color:#ffd389}
+
+:root{
+  color-scheme:light;
+  --bg:#f7f9f8;--bg2:#fff;--bg3:#eef4f0;
+  --surface:#fff;--surface2:#f8faf9;--surface3:#eaf1ed;
+  --border:#dce5df;--border2:#b6c6bb;
+  --txt:#172b20;--txt2:#374c40;--txt3:#52685a;
+  --accent:#11673c;--accent2:#125532;--accent-dim:#e0f1e7;--accent-glow:#11673c16;
+  --green:#176439;--green-dim:#e6f5eb;--red:#a51e31;--red-dim:#fff0f1;
+}
+.login-card{box-shadow:0 14px 48px #203d2912}
+.login-logo,.login-btn,.topbar-icon{background:linear-gradient(135deg,#167143,#105837)}
+.login-card .tb-btn{margin:12px auto 0;color:var(--accent);background:var(--green-dim)}
+.topbar{background:#fffffff5}
+.workspace{padding-top:84px}
+#list{background:white;border-radius:12px;padding:0 14px}
+.workspace select,dialog input,dialog select{background:white;color:var(--txt);border-color:var(--border2)}
+dialog{background:white;color:var(--txt);border-color:var(--border);box-shadow:0 20px 64px #14271a26}
+dialog::backdrop{background:#14271a55}
+.workspace button,dialog button{background:var(--green-dim);color:var(--accent2);border-color:var(--border2)}
+dialog button:not([type]){background:var(--accent);color:white}
+#notice,#formError{color:var(--red)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:700px){.tb-red span{display:inline}.login-card{padding:32px 24px}}
 </style><script src="green-catalog.js"></script></head>
 <body>
 
