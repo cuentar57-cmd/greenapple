@@ -751,47 +751,82 @@ body.light .cart-btn-secondary{border-color:rgba(29,185,84,.3);color:rgba(10,31,
 @media(prefers-reduced-motion:reduce){.scan-line,.device-float,.badge-dot,.tag-dot{animation:none!important}}
 </style>
 <style>
-/* Navidad */
-.hero-christmas-lights{
-  position:absolute;
-  top:84px;
-  left:0;
-  width:100%;
-  height:18px;
-  pointer-events:none;
+/* Colección de Navidad */
+body {
+  --holiday-gold:#eac47d;
+  --holiday-berry:#ae3546;
+  --holiday-pine:#144d39;
+}
+body.light {--holiday-gold:#906822}
+.hero {isolation:isolate}
+.hero::before {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 9% 20%,#28664455,transparent 37%),
+    radial-gradient(ellipse at 95% 6%,#ad34412b,transparent 36%);
+}
+.holiday-ornaments {
+  position:absolute;inset:0 0 auto;height:190px;pointer-events:none;
+  color:#ca9e54;
+}
+.holiday-ornaments i {
+  position:absolute;left:6%;top:0;width:1px;height:118px;background:currentColor;
+}
+.holiday-ornaments i:nth-child(2){left:13%;height:80px}
+.holiday-ornaments i:nth-child(3){left:auto;right:6%;height:110px}
+.holiday-ornaments i:nth-child(4){left:auto;right:13%;height:72px}
+.holiday-ornaments i::before {
+  content:"";position:absolute;bottom:-5px;left:-4px;width:9px;height:7px;background:#c6a15b;border-radius:2px;
+}
+.holiday-ornaments i::after {
+  content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);
+  width:32px;aspect-ratio:1;border-radius:50%;border:1px solid #ccad645e;
+  background:radial-gradient(circle at 32% 23%,#fff8ce99,transparent 24%),
+    repeating-linear-gradient(50deg,transparent 0 9px,#fff2 10px 11px),
+    radial-gradient(circle at 34% 30%,#d66062,#982e40 62%,#471425);
+}
+.holiday-ornaments i:nth-child(even)::after {
+  width:23px;background:radial-gradient(circle at 30% 24%,#fff3d5,#dfb55f 44%,#91602a);
+}
+.hero-christmas-greeting {
+  font-family:Georgia,serif;font-style:italic;font-size:clamp(1.55rem,4vw,2.5rem);
+  line-height:1.2;color:var(--holiday-gold);margin:0 0 14px;
+}
+.hero-christmas-greeting span {font-size:.42em;vertical-align:middle;margin:0 6px}
+.navbar {box-shadow:0 2px 0 #c398504f,0 8px 30px #03170d44}
+.section {
+  background-image:radial-gradient(ellipse at top left,#205e392b,transparent 52%),
+    radial-gradient(ellipse at top right,#9c743016,transparent 44%);
+}
+body.light .section {
+  background-image:radial-gradient(ellipse at top left,#dcece0,transparent 52%),
+    radial-gradient(ellipse at top right,#f8e8d6,transparent 46%)!important;
+}
+.section-header {position:relative}
+.section-header::after {
+  content:"";display:block;height:3px;width:62px;margin:16px auto 0;border-radius:3px;
+  background:repeating-linear-gradient(115deg,#97404c 0 8px,#f1d4a0 8px 12px,#367155 12px 20px,#f1d4a0 20px 24px);
+}
+.section-header::before,.footer::before {
+  content:"";display:block;width:76px;height:30px;margin:0 auto 12px;
   background:
-    radial-gradient(ellipse at 12px 8px,#ffd77d 2px,rgba(255,215,125,.5) 3px,transparent 8px) 0 0 / 72px 18px repeat-x,
-    radial-gradient(ellipse at 36px 11px,#f28186 2px,rgba(242,129,134,.48) 3px,transparent 8px) 0 0 / 72px 18px repeat-x,
-    radial-gradient(ellipse at 60px 8px,#8bf1a6 2px,rgba(139,241,166,.5) 3px,transparent 8px) 0 0 / 72px 18px repeat-x;
+    radial-gradient(circle at 50% 23%,#ffd783 0 2px,transparent 3px),
+    conic-gradient(from 145deg at 50% 27%,#387957 0 70deg,transparent 71deg) center / 18px 18px no-repeat,
+    conic-gradient(from 145deg at 50% 30%,#245e44 0 70deg,transparent 71deg) center bottom / 27px 21px no-repeat,
+    linear-gradient(90deg,transparent,#ba9757 17%,transparent 33% 67%,#ba9757 83%,transparent) center 80% / 100% 1px no-repeat;
 }
-.hero-christmas-lights::before{
-  content:'';
-  position:absolute;
-  inset:1px 0 auto;
-  height:7px;
-  background:radial-gradient(ellipse 36px 8px at 36px -1px,transparent 88%,#598467 92%,transparent 100%) 0 0 / 72px 8px repeat-x;
-}
-.hero .hero-glow{
-  background:
-    radial-gradient(ellipse at 34% 34%,rgba(239,183,77,.16),transparent 52%),
-    radial-gradient(ellipse at 70% 60%,rgba(29,185,84,.18),transparent 54%);
-}
-.hero-christmas-greeting{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:9px;
-  margin:0 0 13px;
-  color:#f5cf83;
-  font-size:.76rem;
-  font-weight:900;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-}
-body.light .hero-christmas-greeting{color:#79500f}
-.hero-christmas-greeting span{color:#ce9a38;font-size:1rem}
+.section-header .section-title .hl {color:var(--holiday-gold)!important}
+.card-gifts {border-color:#b997526b;background:linear-gradient(120deg,#bb965014,#3683591a)}
+.card-gifts strong::before {content:"🎁 ";font-size:.95em}
+.acc-card,.cliente-card,.faq-item,.ubicacion-wrap {border-top-color:#b390496b}
+.peru-banner,.footer {border-top:2px solid transparent;border-image:repeating-linear-gradient(105deg,#296047 0 16px,#dbba7c 16px 19px,#97394a 19px 33px,#dbba7c 33px 36px) 1}
+.footer::before {margin-bottom:18px}
 @media(max-width:700px){
-  .hero-christmas-lights{top:76px}
+  .holiday-ornaments i{left:5%;height:93px}
+  .holiday-ornaments i:nth-child(2){left:13%;height:70px}
+  .holiday-ornaments i:nth-child(3){right:5%;height:93px}
+  .holiday-ornaments i:nth-child(4){right:13%;height:70px}
+  .holiday-ornaments i::after{width:23px}
+  .holiday-ornaments i:nth-child(even)::after{width:16px}
 }
 </style>
 </head>
@@ -838,7 +873,7 @@ body.light .hero-christmas-greeting{color:#79500f}
 <!-- HERO -->
 
 <section class="hero">
-  <div class="hero-christmas-lights" aria-hidden="true"></div>
+  <div class="holiday-ornaments" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="hero-grid"></div>
   <div class="hero-glow"></div>
   <div class="scan-line"></div>
