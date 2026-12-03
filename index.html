@@ -451,8 +451,9 @@ body.light .ubic-item{background:rgba(255,255,255,.95)}
   .card-price{font-size:1.85rem}
 
   /* ACCESSORIES GRID */
-  .acc-grid{grid-template-columns:1fr;gap:10px}
-  .acc-card{padding:18px 16px}
+  .acc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .acc-card{min-width:0;padding:16px 10px;overflow-wrap:anywhere}
+  .acc-btn{padding-inline:5px}
 
   /* MODAL */
   .product-modal{left:0 !important;right:0 !important;width:100% !important;max-width:100% !important;padding:20px 16px 36px;border-radius:18px 18px 0 0}
