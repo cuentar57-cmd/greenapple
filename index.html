@@ -275,6 +275,17 @@ body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--t);min-hei
 .card-price{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--t);line-height:1;margin-bottom:10px}
 .card-price .price-cur{font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:900;color:var(--green);margin-right:3px;vertical-align:middle}
 .card-colors{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-bottom:14px}
+.card-gifts{
+  margin:0 0 12px;
+  padding:8px 6px;
+  border:1px solid rgba(29,185,84,.3);
+  border-radius:8px;
+  background:rgba(29,185,84,.08);
+  color:var(--t);
+  font-size:.75rem;
+  line-height:1.35;
+}
+.card-gifts strong{display:block;margin-bottom:3px}
 .color-chip{font-size:.62rem;font-weight:600;padding:2px 9px;border-radius:7px}
 .btn-consult{width:100%;background:linear-gradient(135deg,#1a4731,#145c3b);color:#86efac;border:none;padding:11px;border-radius:var(--rl);font-family:'Nunito',sans-serif;font-weight:800;font-size:.82rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;margin-bottom:7px;transition:opacity .2s,transform .2s}
 .btn-consult:hover{opacity:.9;transform:translateY(-1px)}
@@ -725,6 +736,7 @@ body.light .cart-btn-secondary{border-color:rgba(29,185,84,.3);color:rgba(10,31,
 
 <style>
 @media(max-width:700px){
+.clientes-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .product-card{min-width:0;padding:26px 9px 10px;border-radius:13px;backdrop-filter:none}
 .product-card:hover{transform:none}
 .card-model{font-size:clamp(1.15rem,5vw,1.65rem);overflow-wrap:anywhere}
@@ -766,7 +778,6 @@ body.light .cart-btn-secondary{border-color:rgba(29,185,84,.3);color:rgba(10,31,
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.137.562 4.14 1.534 5.875L0 24l6.299-1.506A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.939 0-3.762-.523-5.328-1.432l-.38-.226-3.739.893.927-3.638-.248-.397A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
       </a>
 
-```
   <button class="nav-btn cart-nav-btn" onclick="openCart()" title="Carrito">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
     <span class="cart-badge" id="cart-badge">0</span>
@@ -776,7 +787,6 @@ body.light .cart-btn-secondary{border-color:rgba(29,185,84,.3);color:rgba(10,31,
     <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
   </button>
 </div>
-```
 
   </nav>
 </div>
@@ -1136,6 +1146,10 @@ function buildCard(p, type) {
       <div class="card-specs"><span class="spec-pill">${p.storage}</span></div>
       ${priceStr}
       <div class="card-colors">${p.colors.map(c=>`<span class="color-chip" style="background:${c.bg};color:${c.text}">${c.name}</span>`).join('')}</div>
+      <p class="card-gifts">
+        <strong>Gratis con cada compra</strong>
+        Cubo de 20 W, cable, lámina de vidrio, case y algunos regalos extra.
+      </p>
       <button class="btn-cart" id="cart-btn-${p.id}" onclick="event.stopPropagation();addToCart(${p.id},'${type}')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
         Agregar al carrito
