@@ -830,6 +830,7 @@ body.light .section {
   .holiday-ornaments i:nth-child(even)::after{width:16px}
 }
 </style>
+<script src="green-catalog.js"></script>
 </head>
 <body>
 
@@ -1156,54 +1157,10 @@ body.light .section {
 <script>
 const WA = '51912210496'; // ← reemplazar con número real
 
-const sealed_new = [
-  {id:501,brand:'Apple',model:'iPhone 13',storage:'128GB',price:2099,colors:[{name:'Medianoche',bg:'#1a1a2e',text:'#fff'},{name:'Blanco',bg:'#f5f5f0',text:'#333'},{name:'Rojo',bg:'#d60000',text:'#fff'},{name:'Azul',bg:'#3a5f8a',text:'#fff'}]},
-  {id:502,brand:'Apple',model:'iPhone 14',storage:'128GB',price:2450,colors:[{name:'Medianoche',bg:'#1a1a2e',text:'#fff'},{name:'Blanco estrella',bg:'#f5f5f0',text:'#333'},{name:'Rojo',bg:'#d60000',text:'#fff'},{name:'Azul',bg:'#3a5f8a',text:'#fff'}]},
-  {id:503,brand:'Apple',model:'iPhone 15',storage:'128GB',price:2650,colors:[{name:'Rosa',bg:'#f4c2c2',text:'#333'},{name:'Amarillo',bg:'#f9e4b7',text:'#333'},{name:'Verde',bg:'#b5d8cc',text:'#333'},{name:'Negro',bg:'#1a1a2e',text:'#fff'}]},
-  {id:504,brand:'Apple',model:'iPhone 16',storage:'128GB',price:2999,colors:[{name:'Ultramarino',bg:'#3a4f7a',text:'#fff'},{name:'Blanco',bg:'#f5f5f0',text:'#333'},{name:'Negro',bg:'#1a1a1a',text:'#fff'},{name:'Teal',bg:'#2a7c6f',text:'#fff'}]},
-  {id:505,brand:'Apple',model:'iPhone 17',storage:'256GB',price:3999,colors:[{name:'Negro',bg:'#1a1a1a',text:'#fff'},{name:'Blanco',bg:'#f5f5f0',text:'#333'},{name:'Azul',bg:'#3a5f8a',text:'#fff'}],sale:true,saleLabel:'NUEVO'},
-  {id:506,brand:'Apple',model:'iPhone 17 Air',storage:'256GB',price:4299,colors:[{name:'Negro',bg:'#1a1a1a',text:'#fff'},{name:'Blanco',bg:'#f5f5f0',text:'#333'}],sale:true,saleLabel:'NUEVO'},
-  {id:507,brand:'Apple',model:'iPhone 17 Pro',storage:'256GB',price:5200,colors:[{name:'Titanio negro',bg:'#2c2c2e',text:'#fff'},{name:'Titanio blanco',bg:'#e8e8e8',text:'#333'}],sale:true,saleLabel:'NUEVO'},
-  {id:508,brand:'Apple',model:'iPhone 17 Pro Max',storage:'256GB',price:5599,colors:[{name:'Titanio negro',bg:'#2c2c2e',text:'#fff'},{name:'Titanio blanco',bg:'#e8e8e8',text:'#333'}],sale:true,saleLabel:'NUEVO'},
-  {id:509,brand:'Apple',model:'iPhone 17 Pro Max',storage:'512GB',price:5999,colors:[{name:'Titanio negro',bg:'#2c2c2e',text:'#fff'},{name:'Titanio blanco',bg:'#e8e8e8',text:'#333'}],sale:true,saleLabel:'NUEVO'},
-  {id:510,brand:'Apple',model:'iPhone 17 Pro Max',storage:'1TB',price:7200,colors:[{name:'Titanio negro',bg:'#2c2c2e',text:'#fff'},{name:'Titanio blanco',bg:'#e8e8e8',text:'#333'}],sale:true,saleLabel:'NUEVO'},
-  {id:511,brand:'Apple',model:'iPhone 17 Pro Max',storage:'2TB',price:8500,colors:[{name:'Titanio negro',bg:'#2c2c2e',text:'#fff'},{name:'Titanio blanco',bg:'#e8e8e8',text:'#333'}],sale:true,saleLabel:'NUEVO'},
-];
-const exhibicion = [
-  {id:101,brand:'Apple',model:'iPhone 13',storage:'128GB',price:1650,colors:[{name:'Medianoche',bg:'#1a1a2e',text:'#fff'},{name:'Blanco',bg:'#f5f5f0',text:'#333'},{name:'Rojo',bg:'#d60000',text:'#fff'},{name:'Azul',bg:'#3a5f8a',text:'#fff'}]},
-  {id:102,brand:'Apple',model:'iPhone 13',storage:'256GB',price:1890,colors:[{name:'Medianoche',bg:'#1a1a2e',text:'#fff'},{name:'Blanco',bg:'#f5f5f0',text:'#333'},{name:'Rojo',bg:'#d60000',text:'#fff'}]},
-  {id:103,brand:'Apple',model:'iPhone 13 Pro',storage:'128GB',price:2100,colors:[{name:'Grafito',bg:'#3a3a3c',text:'#fff'},{name:'Plata',bg:'#e0e0e0',text:'#333'},{name:'Sierra Blue',bg:'#7ba7bc',text:'#fff'}]},
-  {id:104,brand:'Apple',model:'iPhone 13 Pro',storage:'256GB',price:2200,colors:[{name:'Grafito',bg:'#3a3a3c',text:'#fff'},{name:'Plata',bg:'#e0e0e0',text:'#333'},{name:'Sierra Blue',bg:'#7ba7bc',text:'#fff'}]},
-  {id:105,brand:'Apple',model:'iPhone 13 Pro Max',storage:'128GB',price:2400,colors:[{name:'Grafito',bg:'#3a3a3c',text:'#fff'},{name:'Plata',bg:'#e0e0e0',text:'#333'}]},
-  {id:106,brand:'Apple',model:'iPhone 13 Pro Max',storage:'256GB',price:2550,colors:[{name:'Grafito',bg:'#3a3a3c',text:'#fff'},{name:'Plata',bg:'#e0e0e0',text:'#333'}]},
-  {id:107,brand:'Apple',model:'iPhone 14',storage:'128GB',price:1890,colors:[{name:'Medianoche',bg:'#1a1a2e',text:'#fff'},{name:'Blanco estrella',bg:'#f5f5f0',text:'#333'},{name:'Rojo',bg:'#d60000',text:'#fff'},{name:'Azul',bg:'#3a5f8a',text:'#fff'}]},
-  {id:108,brand:'Apple',model:'iPhone 14 Pro',storage:'128GB',price:2400,colors:[{name:'Morado oscuro',bg:'#3b2f4a',text:'#fff'},{name:'Plata',bg:'#e0e0e0',text:'#333'},{name:'Oro',bg:'#c9a84c',text:'#333'}]},
-  {id:109,brand:'Apple',model:'iPhone 14 Pro',storage:'256GB',price:2550,colors:[{name:'Morado oscuro',bg:'#3b2f4a',text:'#fff'},{name:'Plata',bg:'#e0e0e0',text:'#333'},{name:'Oro',bg:'#c9a84c',text:'#333'}]},
-  {id:110,brand:'Apple',model:'iPhone 14 Pro Max',storage:'128GB',price:2799,colors:[{name:'Morado oscuro',bg:'#3b2f4a',text:'#fff'},{name:'Plata',bg:'#e0e0e0',text:'#333'}]},
-  {id:111,brand:'Apple',model:'iPhone 14 Pro Max',storage:'256GB',price:2899,colors:[{name:'Morado oscuro',bg:'#3b2f4a',text:'#fff'},{name:'Plata',bg:'#e0e0e0',text:'#333'}]},
-  {id:112,brand:'Apple',model:'iPhone 15',storage:'128GB',price:2200,colors:[{name:'Rosa',bg:'#f4c2c2',text:'#333'},{name:'Amarillo',bg:'#f9e4b7',text:'#333'},{name:'Verde',bg:'#b5d8cc',text:'#333'},{name:'Negro',bg:'#1a1a2e',text:'#fff'}]},
-  {id:113,brand:'Apple',model:'iPhone 15',storage:'256GB',price:2400,colors:[{name:'Rosa',bg:'#f4c2c2',text:'#333'},{name:'Amarillo',bg:'#f9e4b7',text:'#333'},{name:'Verde',bg:'#b5d8cc',text:'#333'}]},
-  {id:114,brand:'Apple',model:'iPhone 15 Plus',storage:'128GB',price:2399,colors:[{name:'Rosa',bg:'#f4c2c2',text:'#333'},{name:'Amarillo',bg:'#f9e4b7',text:'#333'},{name:'Verde',bg:'#b5d8cc',text:'#333'}]},
-  {id:115,brand:'Apple',model:'iPhone 15 Pro',storage:'128GB',price:2799,colors:[{name:'Titanio negro',bg:'#2c2c2e',text:'#fff'},{name:'Titanio blanco',bg:'#e8e8e8',text:'#333'},{name:'Titanio azul',bg:'#5c7c98',text:'#fff'}]},
-  {id:116,brand:'Apple',model:'iPhone 15 Pro',storage:'256GB',price:2950,colors:[{name:'Titanio negro',bg:'#2c2c2e',text:'#fff'},{name:'Titanio blanco',bg:'#e8e8e8',text:'#333'}]},
-  {id:117,brand:'Apple',model:'iPhone 15 Pro Max',storage:'256GB',price:3300,colors:[{name:'Titanio negro',bg:'#2c2c2e',text:'#fff'},{name:'Titanio blanco',bg:'#e8e8e8',text:'#333'}]},
-  {id:118,brand:'Apple',model:'iPhone 15 Pro Max',storage:'512GB',price:3500,colors:[{name:'Titanio negro',bg:'#2c2c2e',text:'#fff'},{name:'Titanio blanco',bg:'#e8e8e8',text:'#333'}]},
-  {id:119,brand:'Apple',model:'iPhone 16',storage:'128GB',price:2700,colors:[{name:'Ultramarino',bg:'#3a4f7a',text:'#fff'},{name:'Blanco',bg:'#f5f5f0',text:'#333'},{name:'Negro',bg:'#1a1a1a',text:'#fff'},{name:'Teal',bg:'#2a7c6f',text:'#fff'}]},
-  {id:120,brand:'Apple',model:'iPhone 16 Pro',storage:'128GB',price:3300,colors:[{name:'Titanio desierto',bg:'#c8b89a',text:'#333'},{name:'Titanio negro',bg:'#2c2c2e',text:'#fff'},{name:'Titanio blanco',bg:'#e8e8e8',text:'#333'}]},
-  {id:121,brand:'Apple',model:'iPhone 16 Pro',storage:'256GB',price:3500,colors:[{name:'Titanio desierto',bg:'#c8b89a',text:'#333'},{name:'Titanio negro',bg:'#2c2c2e',text:'#fff'}]},
-  {id:122,brand:'Apple',model:'iPhone 16 Pro Max',storage:'256GB',price:3999,colors:[{name:'Titanio desierto',bg:'#c8b89a',text:'#333'},{name:'Titanio negro',bg:'#2c2c2e',text:'#fff'}],sale:true,saleLabel:'MÁS VENDIDO'},
-  {id:123,brand:'Apple',model:'iPhone 17',storage:'256GB',price:3500,colors:[{name:'Negro',bg:'#1a1a1a',text:'#fff'},{name:'Blanco',bg:'#f5f5f0',text:'#333'},{name:'Azul',bg:'#3a5f8a',text:'#fff'}],sale:true,saleLabel:'NUEVO'},
-  {id:124,brand:'Apple',model:'iPhone 17 Pro',storage:'256GB',price:4500,colors:[{name:'Titanio negro',bg:'#2c2c2e',text:'#fff'},{name:'Titanio blanco',bg:'#e8e8e8',text:'#333'}],sale:true,saleLabel:'NUEVO'},
-  {id:125,brand:'Apple',model:'iPhone 17 Pro Max',storage:'256GB',price:5200,colors:[{name:'Titanio negro',bg:'#2c2c2e',text:'#fff'},{name:'Titanio blanco',bg:'#e8e8e8',text:'#333'}],sale:true,saleLabel:'NUEVO'},
-];
+const sealed_new = [];
+const exhibicion = [];
 const used = [];
-const accessories = [
-  {id:1,title:'Cable Cargador Original',type:'Cargador',priceUsd:100,promo:'Con iPhone S/ 100'},
-  {id:2,title:'Cubo Cargador Original',type:'Cargador',priceUsd:150,promo:null},
-  {id:3,title:'Cubo + Cable Original',type:'Cargador',priceUsd:190,promo:null},
-  {id:4,title:'AirPods Pro 2da Generación',type:'Auriculares',priceUsd:250,promo:'Con iPhone solo S/ 100'},
-  {id:5,title:'Battery Pack',type:'Batería',priceUsd:180,promo:'Con iPhone solo S/ 100'},
-];
+const accessories = [];
 const faqs = [
   {q:'¿Los celulares sellados tienen garantía?',a:'Sí, todos los equipos sellados cuentan con garantía de fábrica de 12 meses. Los seminuevos tienen garantía de 3 meses por nuestra parte.'},
   {q:'¿Hacen envíos a todo Perú?',a:'Sí, enviamos a todo el Perú. Lima, Arequipa, Cusco, Trujillo y más. El costo varía según el destino.'},
@@ -1243,6 +1200,32 @@ function buildCard(p, type) {
       </button>
     </div>
   </div>`;
+}
+
+async function loadStoreCatalog(){
+  const grids=['grid-sellados','grid-seminuevos','acc-grid'];
+  grids.forEach(id=>document.getElementById(id).textContent='Cargando catálogo…');
+  try{
+    const rows=await catalogRows(async path=>{
+      const response=await fetch(SUPABASE_URL+'/rest/v1/'+path+'&visible=eq.true',{headers:{apikey:SUPABASE_PUBLISHABLE_KEY},cache:'no-store'});
+      if(!response.ok)throw new Error('Catálogo');
+      return response.json();
+    });
+    const hex=value=>/^#(?:[a-f0-9]{3}|[a-f0-9]{6})$/i.test(value)?value:'#555';
+    for(const row of rows){
+      const name=escapeHtml(row.name),brand=escapeHtml(row.brand),promo=escapeHtml(row.promo);
+      if(row.category==='accesorio'){
+        accessories.push({id:row.id,title:name,type:brand,priceUsd:row.price,promo});
+      }else{
+        const group=row.category==='sellado'?sealed_new:exhibicion;
+        group.push({id:row.id,model:name,brand,storage:escapeHtml(row.storage),price:row.price,sale:!!promo,saleLabel:promo,
+          colors:row.colors.map(c=>({name:escapeHtml(c.name),bg:hex(c.bg),text:hex(c.text)}))});
+      }
+    }
+    renderSealed(); renderUsed(); renderAccessories();
+  }catch(error){
+    grids.forEach(id=>document.getElementById(id).textContent='No se pudo cargar el catálogo. Actualizá la página para reintentar.');
+  }
 }
 
 function renderSealed() { document.getElementById('grid-sellados').innerHTML = sealed_new.map(p=>buildCard(p,'sellado')).join(''); observeReveal(); }
@@ -1334,7 +1317,8 @@ function observeReveal() {
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-  renderSealed(); renderUsed(); renderAccessories(); renderFAQ(); observeReveal();
+  loadStoreCatalog();
+  renderFAQ(); observeReveal();
   document.getElementById('btn-sellados').onclick = () => document.getElementById('sellados').scrollIntoView({behavior:'smooth',block:'start'});
   document.getElementById('btn-seminuevos').onclick = () => document.getElementById('seminuevos').scrollIntoView({behavior:'smooth',block:'start'});
   document.getElementById('btn-clientes').onclick = () => document.getElementById('clientes').scrollIntoView({behavior:'smooth',block:'start'});
