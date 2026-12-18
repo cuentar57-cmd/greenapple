@@ -255,7 +255,7 @@ body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--t);min-hei
 
 /* Product photos */
 .product-photo{width:100%;height:clamp(116px,25vw,220px);display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--bd);border-radius:12px;margin:9px 0 15px;overflow:hidden}
-.product-photo[hidden]{display:none}
+.product-photo[hidden],[data-variant-price][hidden],[data-variant-promo][hidden]{display:none!important}
 .product-photo{position:relative}
 .product-photo img[hidden],.product-photo-empty[hidden],.product-photo-note[hidden]{display:none}
 .product-photo-empty{display:flex;flex-direction:column;align-items:center;gap:9px;color:#75827a;font-size:.72rem;font-weight:700;text-align:center}
@@ -1243,36 +1243,67 @@ function thumbFailure(img){
   if(img.dataset.fallback){const fallback=img.dataset.fallback;img.dataset.fallback='';img.src=fallback;return;}
   img.hidden=true;img.parentElement.querySelector('.color-swatch').hidden=false;
 }
+function variantOf(p){return p.colors[p.activeColor]||p.colors[0]||{id:p.id,price:p.price,promo:p.saleLabel,name:'',image:p.image};}
 function galleryMainPhoto(p,extra=''){
-  const c=p.colors[p.activeColor];
-  return c?.image?catalogPhoto(c.image,p.model,extra,c.name):catalogPhoto(p.image,p.model,extra);
+  const c=variantOf(p);
+  return c.image?catalogPhoto(c.image,p.model,extra,c.name):catalogPhoto(c.reference||'',p.model,extra);
 }
 function colorGallery(p){
   return '<div class="color-gallery" aria-label="Colores disponibles">'+p.colors.map((c,i)=>{
     const swatch='<span class="color-swatch" style="background:'+c.bg+'" '+(c.image?'hidden':'')+'></span>';
     const image=c.image?'<img src="'+escapeHtml(photoSize(c.image,200))+'" data-fallback="'+escapeHtml(alternateDrive(c.image,200))+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="thumbFailure(this)">':'';
-    const inner='<span class="color-thumb">'+image+swatch+'</span><span>'+c.name+'</span>';
-    return c.image?'<button type="button" class="color-choice" aria-label="Ver foto: '+c.name+'" aria-pressed="'+(p.activeColor===i)+'" data-color-index="'+i+'" onclick="selectProductPhoto(event,this,'+p.id+')">'+inner+'</button>':'<span class="color-choice no-photo" title="Foto de este color no disponible">'+inner+'</span>';
+    const label=c.name||'Sin color especificado';
+    const dup=p.colors.some((other,j)=>j!==i&&photoKey(other.name)===photoKey(c.name));
+    const inner='<span class="color-thumb">'+image+swatch+'</span><span>'+label+'</span>'+(dup?'<span>S/ '+c.price.toLocaleString()+'</span>':'');
+    return '<button type="button" class="color-choice '+(c.image?'':'no-photo')+'" aria-label="Seleccionar color: '+label+(dup?' · S/ '+c.price.toLocaleString():'')+'" aria-pressed="'+(p.activeColor===i)+'" data-color-index="'+i+'" onclick="selectProductPhoto(event,this,'+p.id+')">'+inner+'</button>';
   }).join('')+'</div>';
 }
-function selectProductPhoto(event,button,id){
-  event.stopPropagation();
-  const p=[...sealed_new,...exhibicion,...used].find(item=>item.id===id);
-  const i=Number(button.dataset.colorIndex);
-  if(!p?.colors[i]?.image)return;
-  p.activeColor=i;
-  const scope=button.closest('.product-card')||document.getElementById('modal-body');
-  const old=scope.querySelector('.product-photo');
-  old.outerHTML=galleryMainPhoto(p,old.classList.contains('detail-photo')?'detail-photo':'');
-  scope.querySelectorAll('button.color-choice').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.colorIndex)===i)));
-  if(scope.id==='modal-body')document.querySelectorAll('.product-card').forEach(card=>{
-    const match=Array.from(card.querySelectorAll('button.color-choice')).find(b=>b.getAttribute('onclick')==='selectProductPhoto(event,this,'+id+')');
-    if(!match)return;
-    card.querySelector('.product-photo').outerHTML=galleryMainPhoto(p);
-    card.querySelectorAll('button.color-choice').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.colorIndex)===i)));
-  });
+function colorMessage(p,type){
+ const c=variantOf(p);
+ return 'Hola! Me interesa el '+p.brand+' '+p.model+' '+p.storage+(c.name?' · '+c.name:'')+' ('+(type==='sellado'?'Sellado':'Exhibición')+')'+(c.price?' · S/ '+c.price.toLocaleString():'')+'. ¿Está disponible?';
 }
-
+function syncVariant(scope,p,type){
+ const c=variantOf(p),old=scope.querySelector('.product-photo');
+ if(old)old.outerHTML=galleryMainPhoto(p,old.classList.contains('detail-photo')?'detail-photo':'');
+ scope.querySelectorAll('button.color-choice').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.colorIndex)===p.activeColor)));
+ const price=scope.querySelector('[data-variant-price]');if(price){price.hidden=!c.price;price.querySelector('[data-amount]').textContent=c.price.toLocaleString();}
+ const promo=scope.querySelector('[data-variant-promo]');if(promo){promo.hidden=!c.promo;promo.querySelector('[data-promo-text]').innerHTML=c.promo;}
+ const link=scope.querySelector('[data-variant-contact]');if(link)link.href=waLink(colorMessage(p,type));
+}
+function selectProductPhoto(event,button,id){
+ event.stopPropagation();
+ const p=[...sealed_new,...exhibicion,...used].find(item=>item.id===id),i=Number(button.dataset.colorIndex);
+ if(!p?.colors[i])return;
+ p.activeColor=i;
+ const type=sealed_new.includes(p)?'sellado':'exhibicion';
+ const card=document.querySelector('.product-card[data-group-id="'+id+'"]');
+ if(card)syncVariant(card,p,type);
+ const modal=document.getElementById('modal-body');
+ if(modal.dataset.groupId===String(id))syncVariant(modal,p,type);
+}
+function groupPhoneRows(rows){
+ const groups=new Map();
+ const hex=value=>/^#(?:[a-f0-9]{3}|[a-f0-9]{6})$/i.test(value)?value:'#555';
+ for(const row of rows){
+  if(row.category==='accesorio')continue;
+  const key=JSON.stringify([row.category,photoKey(row.brand),photoKey(row.name),photoKey(row.storage).replace(/\s/g,'')]);
+  let p=groups.get(key);
+  if(!p){p={id:row.id,category:row.category,model:escapeHtml(String(row.name).trim()),brand:escapeHtml(String(row.brand).trim()),storage:escapeHtml(String(row.storage).trim()),price:Number(row.price),sale:false,saleLabel:'',image:row.image_url,colors:[],activeColor:0};groups.set(key,p);}
+  const colors=Array.isArray(row.colors)&&row.colors.length?row.colors:[{name:'',bg:'#555',text:'#fff'}];
+  const image=productImageUrl(row.image_url),generic=image&&new URL(image).hostname==='cdsassets.apple.com';
+  for(const c of colors){
+   const exact=productImageUrl(c.image_url)||colorPhotoFor(row.name,c.name);
+   const photo=productImageUrl(c.image_url)||(colors.length===1&&!generic&&image?image:exact);
+   p.colors.push({id:row.id,name:escapeHtml(c.name),bg:hex(c.bg),text:hex(c.text),image:photo||'',reference:!photo?image:'',price:Number(row.price)||0,promo:escapeHtml(row.promo)});
+  }
+ }
+ for(const p of groups.values()){
+  // Promotions take precedence, then the lowest price, while retaining every color's own price.
+  p.colors.sort((a,b)=>Number(!!b.promo)-Number(!!a.promo)||a.price-b.price);
+  const c=variantOf(p);p.price=c.price;p.sale=p.colors.some(c=>!!c.promo);p.saleLabel=c.promo;
+ }
+ return [...groups.values()];
+}
 function catalogPhoto(value,escapedAlt='',extraClass='',color=''){
  const url=productImageUrl(value);
  const reference=url && ['drive.google.com','cdsassets.apple.com','lh3.googleusercontent.com'].includes(new URL(url).hostname);
@@ -1280,10 +1311,10 @@ function catalogPhoto(value,escapedAlt='',extraClass='',color=''){
  return '<div class="product-photo '+extraClass+'">'+(url?'<img src="'+escapeHtml(url)+'" data-fallback="'+escapeHtml(fallback)+'" alt="'+escapedAlt+(color?' '+color:'')+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="catalogPhotoFailure(this)">':'')+'<span class="product-photo-empty" '+(url?'hidden':'')+'>Foto no disponible</span><span class="product-photo-note" '+(reference?'':'hidden')+'>Imagen referencial'+(color?' · '+color:'')+'</span></div>';
 }
 function buildCard(p, type) {
-  const msg = `Hola! Me interesa el ${p.brand} ${p.model} ${p.storage}. ¿Está disponible?`;
-  const priceStr = p.price ? `<div class="card-price"><span class="price-cur">S/</span>${p.price.toLocaleString()}</div>` : '';
-  return `<div class="product-card reveal" onclick="openModal(${p.id},'${type}')">
-    ${p.sale ? `<div class="sale-tag"><span class="tag-dot"></span>${p.saleLabel}</div>` : ''}
+  const c=variantOf(p),msg=colorMessage(p,type);
+  const priceStr = `<div class="card-price" data-variant-price ${c.price?'':'hidden'}><span class="price-cur">S/</span><span data-amount>${c.price.toLocaleString()}</span></div>`;
+  return `<div class="product-card reveal" data-group-id="${p.id}" onclick="openModal(${p.id},'${type}')">
+    <div class="sale-tag" data-variant-promo ${c.promo?'':'hidden'}><span class="tag-dot"></span><span data-promo-text>${c.promo}</span></div>
     <div class="corner-badge ${type}">${type==='sellado'?'SELLADO':type==='exhibicion'?'EXHIB.':'SEMI'}</div>
     ${galleryMainPhoto(p)}
     <div class="card-body">
@@ -1300,7 +1331,7 @@ function buildCard(p, type) {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
         Agregar al carrito
       </button>
-      <a href="${waLink(msg)}" target="_blank" class="btn-consult" onclick="event.stopPropagation()">${waIconSVG} Consultar</a>
+      <a href="${waLink(msg)}" target="_blank" class="btn-consult" data-variant-contact onclick="event.stopPropagation()">${waIconSVG} Consultar</a>
       <button class="btn-detail" onclick="event.stopPropagation();openModal(${p.id},'${type}')">
         <span>Ver Detalles</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -1318,18 +1349,11 @@ async function loadStoreCatalog(){
       if(!response.ok)throw new Error('Catálogo');
       return response.json();
     });
-    const hex=value=>/^#(?:[a-f0-9]{3}|[a-f0-9]{6})$/i.test(value)?value:'#555';
-    for(const row of rows){
-      const name=escapeHtml(row.name),brand=escapeHtml(row.brand),promo=escapeHtml(row.promo);
-      if(row.category==='accesorio'){
-        accessories.push({id:row.id,title:name,type:brand,priceUsd:row.price,promo,image:row.image_url});
-      }else{
-        const group=row.category==='sellado'?sealed_new:exhibicion;
-        const colors=(Array.isArray(row.colors)?row.colors:[]).map(c=>({name:escapeHtml(c.name),bg:hex(c.bg),text:hex(c.text),image:productImageUrl(c.image_url)||colorPhotoFor(row.name,c.name)}));
-        const main=productImageUrl(row.image_url);
-        const activeColor=main?colors.findIndex(c=>c.image&&productImageUrl(c.image)===main):colors.findIndex(c=>c.image);
-        group.push({id:row.id,model:name,brand,storage:escapeHtml(row.storage),price:row.price,sale:!!promo,saleLabel:promo,image:row.image_url,colors,activeColor});
-      }
+    for(const row of rows.filter(r=>r.category==='accesorio')){
+      accessories.push({id:row.id,title:escapeHtml(row.name),type:escapeHtml(row.brand),priceUsd:row.price,promo:escapeHtml(row.promo),image:row.image_url});
+    }
+    for(const p of groupPhoneRows(rows.filter(r=>r.visible!==false))){
+      (p.category==='sellado'?sealed_new:exhibicion).push(p);
     }
     renderSealed(); renderUsed(); renderAccessories();
   }catch(error){
@@ -1373,13 +1397,14 @@ function toggleFAQ(i) { document.getElementById('faq-'+i).classList.toggle('open
 
 function openModal(id, type) {
   const p = [...sealed_new,...exhibicion,...used].find(x=>x.id===id); if(!p) return;
-  const msg = `Hola! Me interesa el ${p.brand} ${p.model} ${p.storage} (${type}). ¿Está disponible?`;
+  const c=variantOf(p),msg=colorMessage(p,type);
+  document.getElementById('modal-body').dataset.groupId=String(id);
   document.getElementById('modal-body').innerHTML = `
     <div class="m-tag">${p.brand} · ${type==='sellado'?'SELLADO':type==='exhibicion'?'EXHIBICIÓN':'SEMINUEVO'}</div>
     <h2 class="m-title">${p.model}</h2>
     ${galleryMainPhoto(p,'detail-photo')}
     <div class="m-chips"><span class="m-chip">${p.storage}</span></div>
-    ${p.price ? `<div class="m-prices" style="margin:14px 0"><div class="m-pbox"><div class="cur">Precio</div><div class="num">S/ ${p.price.toLocaleString()}</div></div></div>` : ''}
+    <div class="m-prices" data-variant-price ${c.price?'':'hidden'} style="margin:14px 0"><div class="m-pbox"><div class="cur">Precio</div><div class="num">S/ <span data-amount>${c.price.toLocaleString()}</span></div></div></div>
     <div class="m-grid">
       <div class="m-info"><div class="lbl">Marca</div><div class="val">${p.brand}</div></div>
       <div class="m-info"><div class="lbl">Almacenamiento</div><div class="val">${p.storage}</div></div>
@@ -1392,7 +1417,7 @@ function openModal(id, type) {
       <div class="m-extra-item">💳 Tarjeta de crédito disponible</div>
       <div class="m-extra-item">🇵🇪 Envíos a todo Perú</div>
     </div>
-    <a href="${waLink(msg)}" class="m-wa" target="_blank">${waIconSVG} Consultar por WhatsApp</a>
+    <a href="${waLink(msg)}" class="m-wa" data-variant-contact target="_blank">${waIconSVG} Consultar por WhatsApp</a>
     <p class="m-note">Respondemos en menos de 24 hs · Envíos a todo Perú 🇵🇪</p>`;
   document.getElementById('product-modal').classList.add('open');
   document.getElementById('modal-backdrop').classList.add('open');
@@ -1400,6 +1425,7 @@ function openModal(id, type) {
 }
 
 function openAccModal(id) {
+  delete document.getElementById('modal-body').dataset.groupId;
   const a = accessories.find(x=>x.id===id); if(!a) return;
   const msg = `Hola! Me interesa: ${a.title}. ¿Está disponible?`;
   document.getElementById('modal-body').innerHTML = `
@@ -1531,9 +1557,10 @@ var cartStep = 1;
 function addToCart(id, type) {
   var p = [...sealed_new,...exhibicion,...used].find(function(x){ return x.id===id; });
   if(!p) return;
-  var exists = cart.find(function(x){ return x.id===id && x.type===type; });
+  var c=variantOf(p);
+  var exists = cart.find(function(x){ return x.id===c.id && x.type===type && x.color===c.name; });
   if(exists){ exists.qty = (exists.qty||1) + 1; }
-  else { cart.push({id:p.id, brand:p.brand, model:p.model, storage:p.storage, price:p.price||0, type:type, qty:1}); }
+  else { cart.push({id:c.id, brand:p.brand, model:p.model, storage:p.storage, color:c.name, price:c.price||0, type:type, qty:1}); }
   updateCartBadge();
   var btn = document.getElementById('cart-btn-'+id);
   if(btn){ btn.classList.add('added'); btn.innerHTML = '✓ Agregado'; setTimeout(function(){ btn.classList.remove('added'); btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> Agregar al carrito'; }, 1500); }
@@ -1596,7 +1623,7 @@ function renderCartStep() {
       return '<div class="cart-item">'
         + '<div class="cart-item-info">'
         + '<div class="cart-item-name">'+item.brand+' '+item.model+'</div>'
-        + '<div class="cart-item-sub">'+item.storage+' · '+label+(item.qty>1?' · x'+item.qty:'')+'</div>'
+        + '<div class="cart-item-sub">'+item.storage+(item.color?' · '+item.color:'')+' · '+label+(item.qty>1?' · x'+item.qty:'')+'</div>'
         + '</div>'
         + (item.price ? '<div class="cart-item-price">S/ '+(item.price*(item.qty||1)).toLocaleString()+'</div>' : '')
         + '<button class="cart-item-remove" onclick="removeFromCart('+i+')">🗑</button>'
@@ -1638,7 +1665,7 @@ function submitOrder() {
     alert('Por favor completá todos los campos'); return;
   }
   var items = cart.map(function(x){
-    return '• '+x.brand+' '+x.model+' '+x.storage+' ('+( x.type==='sellado'?'Sellado':x.type==='exhibicion'?'Exhibición':'Seminuevo' )+')'+(x.qty>1?' x'+x.qty:'')+(x.price?' - S/'+( x.price*(x.qty||1)).toLocaleString():'');
+    return '• '+x.brand+' '+x.model+' '+x.storage+(x.color?' · '+x.color:'')+' ('+( x.type==='sellado'?'Sellado':x.type==='exhibicion'?'Exhibición':'Seminuevo' )+')'+(x.qty>1?' x'+x.qty:'')+(x.price?' - S/'+( x.price*(x.qty||1)).toLocaleString():'');
   }).join('%0A');
   var total = getCartTotal();
   var msg = 'Hola! Quiero hacer un pedido 🛒%0A%0A'
