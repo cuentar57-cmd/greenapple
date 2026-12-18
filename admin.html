@@ -358,6 +358,17 @@ dialog button:not([type]){background:var(--accent);color:white}
 .entry-photo{width:56px;height:56px;object-fit:contain;background:#fff;border:1px solid var(--border);border-radius:8px;flex-shrink:0}
 #photoStatus{margin:8px 0;font-size:.75rem;color:var(--txt2)}
 #removePhoto{margin-top:8px}
+#drivePicker{padding:12px;margin:12px 0;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+#drivePicker[hidden]{display:none}
+#drivePicker h4{font-size:.85rem;margin:0 0 6px;color:var(--accent)}
+#drivePicker a{color:var(--accent);font-size:.75rem;text-decoration:underline}
+#drivePicker .drive-images{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#drivePicker .drive-image{display:flex;min-height:0;min-width:0;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;background:#fff;padding:6px;border:1px solid var(--border2);border-radius:9px;cursor:pointer}
+#drivePicker .drive-image img{width:100%;height:84px;margin:0;padding:3px;object-fit:contain;background:white;border:0}
+#drivePicker .drive-image span{font-size:.67rem;line-height:1.2;color:var(--txt);text-align:center}
+#drivePicker .drive-image.chosen{border-color:var(--accent);outline:2px solid var(--accent);background:var(--accent-dim)}
+#driveHint{font-size:.72rem;color:var(--txt2);line-height:1.4;margin:8px 0}
+@media(max-width:355px){#drivePicker .drive-images{grid-template-columns:repeat(2,minmax(0,1fr))}}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:700px){.tb-red span{display:inline}.login-card{padding:32px 24px}}
 </style><script src="green-catalog.js?v=photos1"></script></head>
@@ -411,6 +422,7 @@ dialog button:not([type]){background:var(--accent);color:white}
 <label>Modelo o nombre<input name="name" required></label><label>Marca o tipo de accesorio<input name="brand" required></label><label>Precio en soles<input name="price" type="number" step=".01" min="0" required></label>
 <div id="phone"><label>Almacenamiento<input name="storage"></label><label>Colores (separados por coma)<input name="colors"></label></div><label>Texto de promoción<input name="promo"></label><section class="product-photo-editor" aria-label="Foto del producto">
 <h3>Foto del producto</h3>
+<div id="drivePicker"><h4>Biblioteca de Google Drive</h4><a href="https://drive.google.com/drive/folders/150Fg6hT6JXzctvRiVeucgInCX4adyzUJ" target="_blank" rel="noopener noreferrer">Abrir carpeta original · 78 fotos</a><label>Seleccioná el modelo<select id="driveModel" aria-label="Modelo de la foto"><option value="">Elegí un modelo</option></select></label><p id="driveHint" role="status"></p><div id="driveGrid" class="drive-images" aria-label="Fotos por color"></div></div>
 <label>Subir una foto<input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp,image/avif"></label>
 <small>JPG, PNG, WEBP o AVIF · hasta 6 MB. También podés pegar el enlace público de una foto de Google Drive.</small>
 <label>Enlace de imagen (opcional)<input name="image_url" type="url" placeholder="https://..." inputmode="url"></label>
@@ -520,6 +532,48 @@ const form=$('product'),fields=form.elements,editor=$('editor');
 const photoFile=$('photoFile'),photoPreview=$('photoPreview'),photoStatus=$('photoStatus');
 let previewObjectUrl='',savingProduct=false;
 const photoTypes={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/avif':'avif'};
+/* Snapshot of the 78 publicly shared images in the provided Drive folder. */
+const driveCatalog=[{"label":"iPhone 11","models":["iPhone 11"],"photos":[["Negro","1MejsDgSAgkEF43yv2KqMJzIT1gUVwCfu"],["Amarillo","1kWjhYAhaLZr0Teuilzttw6bDoltH2RKK"],["Blanco","1hlLUx-AEORT_EMh3URmcmRTK8zzC_ASw"],["Morado","1gvx1nXiuXHcbX4KIn08VjW6Y552X74o3"],["Rojo","1Ph7qc6kUdkC20QKs9iIe-fSUO1HpzQ8w"],["Verde","1Osd2heXnj14wqr2xWHA17xnIk0u3Ie1V"]]},{"label":"iPhone 11 Pro / Pro Max","models":["iPhone 11 Pro","iPhone 11 Pro Max"],"photos":[["Verde","1P7EcFlEnZABiehwJ-1IsP3Dz3lkx6ie4"],["Gris espacial","1-d7T8UkIBHQeYwe4wh5a1PxxyiLdGl0W"],["Oro","1x4ixsGrnC9adMiDO5K5dbch3x-rO3p2B"],["Plata","1rDPAdOgfcnla9E0wGzFnoqraOxuZV070"]]},{"label":"iPhone 12","models":["iPhone 12"],"photos":[["Azul","1nB4pJw5O7LFHXnEolhuzF-zyvLzkVRTc"],["Blanco","1cYWcp9MhxKVaVY050-D_okM9ppfbbvpe"],["Morado","1E55Vc0vsrMtGzu_rUwOF7MmEEuQ4CiGx"],["Negro","1FH_YGHAZ-uQDPdXhzylfKXx5XjGZ8S-7"],["Rojo","1ldWUOB3-ep3dM8GnglaQXt3N1ugJvfCl"],["Verde","1iJ8oaa8CKwaD_Oq3iNH9TaFEsxrdJv4d"]]},{"label":"iPhone 12 Pro / Pro Max","models":["iPhone 12 Pro","iPhone 12 Pro Max"],"photos":[["Azul","1HtN80SQzndry1HACkqsoZuHnRVpDXtJn"],["Grafito","1gZzDI50369F9yxHi-BoJieIrhxcoX6b8"],["Oro","1D7qsMGv7xU9Gz83MDYw0Hj27rxRrzBb0"],["Plata","1I3WOa1pHk8VYqHH9Rur7z71CDQ_E6GNU"]]},{"label":"iPhone 13","models":["iPhone 13"],"photos":[["Azul","1353U9MbFfW5F3klwEQDzc6u0cUaCV_xA"],["Blanco","1IgP1NjK0Y8Z2-Y975ASjpnGQaRBKFe6f"],["Medianoche","1GqieiC9DwfZo3NC4nqlbMVoJIDnRIRS9"],["Rojo","1bm95iSal4ifurI1GaU8Z-PptsDpfhRAQ"],["Rosa","1im10-fS-HWKj0tv70MxTtWQI-GuLc4kD"],["Verde","16CiErbhxlXYhNwRrpymUTBKMJV964_jP"]]},{"label":"iPhone 13 Pro / Pro Max","models":["iPhone 13 Pro","iPhone 13 Pro Max"],"photos":[["Azul Sierra","18zBx9WyH4VJJ9OZSNynXTUs5Dddjr-V-"],["Grafito","1hauEFz9uoGUZyEOOsFyc7YCjo8yhhz6V"],["Oro","1OPZnvcoW4Nq6RL_m1MMjzKbq7PTnJTcM"],["Plata","1ZsAX3LDcg2kYfRxoEzCOySwuDFuP8wEo"],["Verde","1euIn0vCYOZ7ebpRcj5XANEtRWudOkYRL"]]},{"label":"iPhone 14 / 14 Plus","models":["iPhone 14","iPhone 14 Plus"],"photos":[["Amarillo","1hy2m3VLB-5sGm7O5_ODXCyvfYhy3uian"],["Azul","1D6ZNJ_az31uPhIPkwqW7PM2RO4Upl-2I"],["Blanco","1AucVO6rJJBqTnJ0TekCsYxcRPxF05rkc"],["Medianoche","1eUiv-KrLosZtWH1yWyKF5OTegQ6vSVtH"],["Morado","1pe5pKtEdNJL741miDCPgJJycIUgBPhFi"],["Rojo","1rL0oey2e1kvwXW6NM3C7U1A9WoLbDk39"]]},{"label":"iPhone 14 Pro / Pro Max","models":["iPhone 14 Pro","iPhone 14 Pro Max"],"photos":[["Blanco","1aQxHM0qUzL1nOnKnQtssbj5vgo30lllK"],["Morado oscuro","1zuvO99Rmq_e38n-xEQVO5UvgU38FLpuF"],["Negro espacial","1cOh350R7aWrRwlm66QpsLyNpv8-gkgiI"],["Oro","1qWZnP0ysJXiZd9D_p8kvakYn1aOp5yWC"]]},{"label":"iPhone 15 / 15 Plus","models":["iPhone 15","iPhone 15 Plus"],"photos":[["Amarillo","13xVupNC1nFKuQ4PVJuhhUkenLb-DJH-I"],["Azul","1ZRUxp6WKOI51C3vWIDer3_ogmfUQLlvD"],["Negro","1McjEmGnXNccXfCkjBCwEjL5DORVI-zqw"],["Rosa","1J7PNEXVTQYdbIchR0OHf_G6nKlfwNKC5"],["Verde","1t9BBbDRZ7WjixM0J_yne5vFGibgnDEQn"]]},{"label":"iPhone 15 Pro / Pro Max","models":["iPhone 15 Pro","iPhone 15 Pro Max"],"photos":[["Titanio azul","1lNX12Ijqw6SZARjCjirL4fW4V_TAYHty"],["Titanio blanco","1iNlZvJfF0Wk2gZla3NSiHwigNsbXsUJf"],["Titanio natural","1XWUF9nMRbe60Y0xa3irY14TIVvWIkz8l"],["Titanio negro","1sBVDzDRWLHOA8mFlIJKD-81v6bPC0RlA"]]},{"label":"iPhone 16 / 16 Plus","models":["iPhone 16","iPhone 16 Plus"],"photos":[["Blanco","1y0bY2Jr8ffMfP7iWxe54CvIQqjgrAEjb"],["Negro","1MAhA551JigYIFdSq2ghkUjdq7vLlP-9-"],["Rosa","14FrbyPjtFvEY2ApY-Q5RV7xiRrnvUREP"],["Ultramarino","1wke2r2uweEQ6ctzKHwFtcnixj_nP6TpZ"],["Verde","1Bh6Fdr26q4W8bbf7X2wlDYBpZGdHFZp-"]]},{"label":"iPhone 16 Pro / Pro Max","models":["iPhone 16 Pro","iPhone 16 Pro Max"],"photos":[["Titanio desierto","1HUC9bXCVHNvtspAzUyAQyUsKY-ZKFxt5"],["Titanio blanco","1j6sbCjDsSV03qdwWDYeYfQq5MLcEdJAC"],["Titanio natural","1H_vNsNbBc-uYsDnWYMgv1xWPwwg6SbqD"],["Titanio negro","1RshGiDH0PuFlYW7cezgkjbHh2cxDVLq8"]]},{"label":"iPhone 17","models":["iPhone 17"],"photos":[["Azul","1QcsFeCpjmbMV08drAIcL0fEl2R5emxF9"],["Blanco","13PrTCq9bz_PFAhbxXtlpflKJ8PvvwapD"],["Lavanda","11dinsAvScGaHTBZkIyjGe-JvF_K_0eBF"],["Negro","13e9zMXdSyG4Unk-KCmFvzQdd087XKaCn"],["Verde","1e9X9xdtBBtr_wMTF2EXlq--urak2RqWz"]]},{"label":"iPhone Air (17 Air)","models":["iPhone Air","iPhone 17 Air"],"photos":[["Azul","1IgrVv64HE5n18WNTf6hpsnTp2NQ_iR0P"],["Blanco","1qZSlV6pQt86h79kPi61-nJ_qinLqbLcu"],["Dorado","1spLiW_l0ai8TvWDxPpX_KdUXs82QL_V-"],["Negro","1zXVPEQ13PnERXF2j3go4jyOxnP2VrU9c"]]},{"label":"iPhone 17 Pro / Pro Max","models":["iPhone 17 Pro","iPhone 17 Pro Max"],"photos":[["Azul","1VSVRJwYR4CQWkQ5bEMR8IH94A-9WCjeD"],["Naranja","1zQa32dEYwLC7Qh5BdwnV-tPaXqsMF3dh"],["Plata","1e-Mhgykozx3rIM-KjXG1UJMzyrwGNylZ"]]},{"label":"iPhone 17e","models":["iPhone 17e"],"photos":[["Blanco","1zBwl1ldG4Ierb602wdABA3yfSdJHVmSY"],["Negro","1t5Bgm9sRWr5dWLk5130Y1_f2e3h_aRDG"],["Rosa","1gJGoeJGFwqyNiui_I1cJn71Fa0Rv2tP4"]]},{"label":"iPhone 18 Pro / Pro Max","models":["iPhone 18 Pro","iPhone 18 Pro Max"],"photos":[["Blanco","1JfJAILFHS7R-TiOzoTZsBmXdL9F7Ikdx"],["Burdeos","1FWC-47j6VxQvAbqgWegN3M1NnMDIqOxT"],["Celeste","1z7puE1uc4SbWdWMVtcFM8IN9-OWPe9Q6"],["Negro","11uqTbq47ylwGLbFO4pyf4YJ350ajf3Bk"]]}];
+const drivePicker=$('drivePicker'),driveModel=$('driveModel'),driveGrid=$('driveGrid'),driveHint=$('driveHint');
+const modelField=fields.namedItem('name');
+const normalizedModel=value=>String(value||'').toLowerCase().replace(/^apple\s+/,'').replace(/\s+\d+\s*(?:gb|tb)\b.*$/i,'').replace(/\s+/g,' ').trim();
+function driveModelIndex(value){
+ const name=normalizedModel(value);
+ return driveCatalog.findIndex(g=>g.models.some(m=>normalizedModel(m)===name));
+}
+function driveImage(id,size=1200){return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w'+size;}
+driveCatalog.forEach((g,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=g.label;driveModel.appendChild(option);});
+function markDriveChoice(){
+ const url=productImageUrl(fields.image_url.value);
+ driveGrid.querySelectorAll('button[data-photo]').forEach(b=>{const chosen=url===driveImage(b.dataset.photo);b.classList.toggle('chosen',chosen);b.setAttribute('aria-pressed',String(chosen));});
+}
+function renderDrivePicker(){
+ driveGrid.replaceChildren();
+ drivePicker.hidden=fields.category.value==='accesorio';
+ if(drivePicker.hidden)return;
+ const i=driveModel.value===''?-1:Number(driveModel.value),group=driveCatalog[i];
+ if(!group){driveHint.textContent='Elegí un modelo para ver las fotos disponibles por color.';return;}
+ driveHint.textContent=group.photos.length+' fotos disponibles.'+(group.models.length>1?' Imágenes de referencia compartidas entre variantes; comprobá que correspondan al producto.':' Elegí la foto del color que quieras mostrar.');
+ for(const [color,id] of group.photos){
+  const button=document.createElement('button');button.type='button';button.className='drive-image';button.dataset.photo=id;
+  button.setAttribute('aria-label',group.label+' · '+color);button.setAttribute('aria-pressed','false');
+  const img=document.createElement('img');img.alt=group.label+' '+color;img.loading='lazy';img.referrerPolicy='no-referrer';img.src=driveImage(id,400);
+  img.onerror=()=>{if(img.dataset.retried){img.hidden=true;return;}img.dataset.retried='1';img.src='https://lh3.googleusercontent.com/d/'+id+'=w400';};
+  const title=document.createElement('span');title.textContent=color;
+  button.append(img,title);
+  button.addEventListener('click',()=>{photoFile.value='';fields.image_url.value=driveImage(id);previewPhoto();markDriveChoice();photoStatus.textContent='Foto seleccionada: '+color+'. Guardá el producto para publicarla.';});
+  driveGrid.appendChild(button);
+ }
+ markDriveChoice();
+}
+function syncDriveModel(){
+ const i=driveModelIndex(modelField.value);
+ const next=i<0?'':String(i);
+ if(driveModel.value!==next)driveModel.value=next;
+ renderDrivePicker();
+}
+driveModel.addEventListener('change',renderDrivePicker);
+modelField.addEventListener('input',syncDriveModel);
 function releasePreview(){if(previewObjectUrl){URL.revokeObjectURL(previewObjectUrl);previewObjectUrl='';}}
 function previewPhoto(){
  releasePreview();
@@ -533,9 +587,9 @@ function previewPhoto(){
 }
 photoPreview.referrerPolicy='no-referrer';
 photoPreview.onerror=()=>{photoPreview.hidden=true;photoStatus.textContent='No se pudo mostrar la foto. Si es de Drive, verificá que cualquiera con el enlace pueda verla.'};
-photoFile.onchange=()=>{if(photoFile.files.length)fields.image_url.value='';previewPhoto();};
-fields.image_url.oninput=()=>{photoFile.value='';previewPhoto();};
-$('removePhoto').onclick=()=>{photoFile.value='';fields.image_url.value='';previewPhoto();};
+photoFile.onchange=()=>{if(photoFile.files.length)fields.image_url.value='';previewPhoto();markDriveChoice();};
+fields.image_url.oninput=()=>{photoFile.value='';previewPhoto();markDriveChoice();};
+$('removePhoto').onclick=()=>{photoFile.value='';fields.image_url.value='';previewPhoto();markDriveChoice();};
 editor.addEventListener('close',releasePreview);
 editor.addEventListener('cancel',event=>{if(savingProduct)event.preventDefault();});
 async function uploadProductPhoto(file){
@@ -547,7 +601,7 @@ async function uploadProductPhoto(file){
  if(!response.ok){const e=await response.json().catch(()=>({}));throw Error(e.message||e.error||'No se pudo subir la foto.');}
  return SUPABASE_URL+'/storage/v1/object/public/green-product-photos/'+path;
 }
-fields.category.onchange=()=>{$('phone').hidden=fields.category.value==='accesorio'};
+fields.category.onchange=()=>{$('phone').hidden=fields.category.value==='accesorio';syncDriveModel();};
 function openModal(id){
   editing=rows.find(r=>r.id===id);form.reset();$('formError').textContent='';
   if(editing){
@@ -555,7 +609,7 @@ function openModal(id){
     fields.colors.value=editing.colors.map(c=>c.name).join(', ');
     fields.image_url.value=editing.image_url||'';
   }
-  fields.category.onchange();previewPhoto();editor.showModal();
+  fields.category.onchange();previewPhoto();editor.showModal();markDriveChoice();
 }
 async function removeRow(id){
   if(!confirm('¿Eliminar este producto del catálogo?'))return;
