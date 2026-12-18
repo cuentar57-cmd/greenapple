@@ -288,7 +288,20 @@ body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--t);min-hei
 .card-batt{font-size:.72rem;color:var(--t3);margin-bottom:11px;font-weight:600}
 .card-price{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--t);line-height:1;margin-bottom:10px}
 .card-price .price-cur{font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:900;color:var(--green);margin-right:3px;vertical-align:middle}
-.card-colors{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-bottom:14px}
+.card-colors{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:14px}
+.color-gallery{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;width:100%}
+.color-choice{font:inherit;color:var(--t);display:flex;align-items:center;flex-direction:column;justify-content:flex-start;width:54px;min-width:0;gap:3px;padding:3px 2px;border:1px solid transparent;border-radius:8px;background:transparent;text-align:center;font-size:.62rem;font-weight:700;line-height:1.15;overflow-wrap:anywhere}
+button.color-choice{cursor:pointer;transition:background .18s,border-color .18s}
+button.color-choice:hover,button.color-choice[aria-pressed="true"]{border-color:#1db954;background:rgba(29,185,84,.1)}
+button.color-choice:focus-visible{outline:2px solid #1db954;outline-offset:2px}
+.color-thumb{position:relative;width:43px;height:43px;border:1px solid var(--bd);border-radius:6px;background:#fff;display:grid;place-items:center;overflow:hidden}
+.color-thumb img{display:block;width:100%;height:100%;object-fit:contain;padding:2px}
+.color-thumb img[hidden],.color-swatch[hidden]{display:none}
+.color-swatch{width:19px;height:19px;border-radius:50%;border:1px solid #80808066}
+.color-choice.no-photo .color-thumb{background:transparent}
+.color-choice.no-photo{opacity:.85}
+#modal-body .color-choice{width:60px}
+@media(max-width:440px){.color-choice{width:46px;font-size:.59rem}.color-thumb{width:36px;height:36px}.color-gallery{gap:3px}}
 .card-gifts{
   margin:0 0 12px;
   padding:8px 6px;
@@ -1196,11 +1209,75 @@ function catalogPhotoFailure(img){
  img.parentElement.querySelector('.product-photo-empty').hidden=false;
  img.parentElement.querySelector('.product-photo-note').hidden=true;
 }
-function catalogPhoto(value,escapedAlt='',extraClass=''){
+
+const colorPhotoCatalog=[{"label":"iPhone 11","models":["iPhone 11"],"photos":[["Negro","1MejsDgSAgkEF43yv2KqMJzIT1gUVwCfu"],["Amarillo","1kWjhYAhaLZr0Teuilzttw6bDoltH2RKK"],["Blanco","1hlLUx-AEORT_EMh3URmcmRTK8zzC_ASw"],["Morado","1gvx1nXiuXHcbX4KIn08VjW6Y552X74o3"],["Rojo","1Ph7qc6kUdkC20QKs9iIe-fSUO1HpzQ8w"],["Verde","1Osd2heXnj14wqr2xWHA17xnIk0u3Ie1V"]]},{"label":"iPhone 11 Pro / Pro Max","models":["iPhone 11 Pro","iPhone 11 Pro Max"],"photos":[["Verde","1P7EcFlEnZABiehwJ-1IsP3Dz3lkx6ie4"],["Gris espacial","1-d7T8UkIBHQeYwe4wh5a1PxxyiLdGl0W"],["Oro","1x4ixsGrnC9adMiDO5K5dbch3x-rO3p2B"],["Plata","1rDPAdOgfcnla9E0wGzFnoqraOxuZV070"]]},{"label":"iPhone 12","models":["iPhone 12"],"photos":[["Azul","1nB4pJw5O7LFHXnEolhuzF-zyvLzkVRTc"],["Blanco","1cYWcp9MhxKVaVY050-D_okM9ppfbbvpe"],["Morado","1E55Vc0vsrMtGzu_rUwOF7MmEEuQ4CiGx"],["Negro","1FH_YGHAZ-uQDPdXhzylfKXx5XjGZ8S-7"],["Rojo","1ldWUOB3-ep3dM8GnglaQXt3N1ugJvfCl"],["Verde","1iJ8oaa8CKwaD_Oq3iNH9TaFEsxrdJv4d"]]},{"label":"iPhone 12 Pro / Pro Max","models":["iPhone 12 Pro","iPhone 12 Pro Max"],"photos":[["Azul","1HtN80SQzndry1HACkqsoZuHnRVpDXtJn"],["Grafito","1gZzDI50369F9yxHi-BoJieIrhxcoX6b8"],["Oro","1D7qsMGv7xU9Gz83MDYw0Hj27rxRrzBb0"],["Plata","1I3WOa1pHk8VYqHH9Rur7z71CDQ_E6GNU"]]},{"label":"iPhone 13","models":["iPhone 13"],"photos":[["Azul","1353U9MbFfW5F3klwEQDzc6u0cUaCV_xA"],["Blanco","1IgP1NjK0Y8Z2-Y975ASjpnGQaRBKFe6f"],["Medianoche","1GqieiC9DwfZo3NC4nqlbMVoJIDnRIRS9"],["Rojo","1bm95iSal4ifurI1GaU8Z-PptsDpfhRAQ"],["Rosa","1im10-fS-HWKj0tv70MxTtWQI-GuLc4kD"],["Verde","16CiErbhxlXYhNwRrpymUTBKMJV964_jP"]]},{"label":"iPhone 13 Pro / Pro Max","models":["iPhone 13 Pro","iPhone 13 Pro Max"],"photos":[["Azul Sierra","18zBx9WyH4VJJ9OZSNynXTUs5Dddjr-V-"],["Grafito","1hauEFz9uoGUZyEOOsFyc7YCjo8yhhz6V"],["Oro","1OPZnvcoW4Nq6RL_m1MMjzKbq7PTnJTcM"],["Plata","1ZsAX3LDcg2kYfRxoEzCOySwuDFuP8wEo"],["Verde","1euIn0vCYOZ7ebpRcj5XANEtRWudOkYRL"]]},{"label":"iPhone 14 / 14 Plus","models":["iPhone 14","iPhone 14 Plus"],"photos":[["Amarillo","1hy2m3VLB-5sGm7O5_ODXCyvfYhy3uian"],["Azul","1D6ZNJ_az31uPhIPkwqW7PM2RO4Upl-2I"],["Blanco","1AucVO6rJJBqTnJ0TekCsYxcRPxF05rkc"],["Medianoche","1eUiv-KrLosZtWH1yWyKF5OTegQ6vSVtH"],["Morado","1pe5pKtEdNJL741miDCPgJJycIUgBPhFi"],["Rojo","1rL0oey2e1kvwXW6NM3C7U1A9WoLbDk39"]]},{"label":"iPhone 14 Pro / Pro Max","models":["iPhone 14 Pro","iPhone 14 Pro Max"],"photos":[["Blanco","1aQxHM0qUzL1nOnKnQtssbj5vgo30lllK"],["Morado oscuro","1zuvO99Rmq_e38n-xEQVO5UvgU38FLpuF"],["Negro espacial","1cOh350R7aWrRwlm66QpsLyNpv8-gkgiI"],["Oro","1qWZnP0ysJXiZd9D_p8kvakYn1aOp5yWC"]]},{"label":"iPhone 15 / 15 Plus","models":["iPhone 15","iPhone 15 Plus"],"photos":[["Amarillo","13xVupNC1nFKuQ4PVJuhhUkenLb-DJH-I"],["Azul","1ZRUxp6WKOI51C3vWIDer3_ogmfUQLlvD"],["Negro","1McjEmGnXNccXfCkjBCwEjL5DORVI-zqw"],["Rosa","1J7PNEXVTQYdbIchR0OHf_G6nKlfwNKC5"],["Verde","1t9BBbDRZ7WjixM0J_yne5vFGibgnDEQn"]]},{"label":"iPhone 15 Pro / Pro Max","models":["iPhone 15 Pro","iPhone 15 Pro Max"],"photos":[["Titanio azul","1lNX12Ijqw6SZARjCjirL4fW4V_TAYHty"],["Titanio blanco","1iNlZvJfF0Wk2gZla3NSiHwigNsbXsUJf"],["Titanio natural","1XWUF9nMRbe60Y0xa3irY14TIVvWIkz8l"],["Titanio negro","1sBVDzDRWLHOA8mFlIJKD-81v6bPC0RlA"]]},{"label":"iPhone 16 / 16 Plus","models":["iPhone 16","iPhone 16 Plus"],"photos":[["Blanco","1y0bY2Jr8ffMfP7iWxe54CvIQqjgrAEjb"],["Negro","1MAhA551JigYIFdSq2ghkUjdq7vLlP-9-"],["Rosa","14FrbyPjtFvEY2ApY-Q5RV7xiRrnvUREP"],["Ultramarino","1wke2r2uweEQ6ctzKHwFtcnixj_nP6TpZ"],["Verde","1Bh6Fdr26q4W8bbf7X2wlDYBpZGdHFZp-"]]},{"label":"iPhone 16 Pro / Pro Max","models":["iPhone 16 Pro","iPhone 16 Pro Max"],"photos":[["Titanio desierto","1HUC9bXCVHNvtspAzUyAQyUsKY-ZKFxt5"],["Titanio blanco","1j6sbCjDsSV03qdwWDYeYfQq5MLcEdJAC"],["Titanio natural","1H_vNsNbBc-uYsDnWYMgv1xWPwwg6SbqD"],["Titanio negro","1RshGiDH0PuFlYW7cezgkjbHh2cxDVLq8"]]},{"label":"iPhone 17","models":["iPhone 17"],"photos":[["Azul","1QcsFeCpjmbMV08drAIcL0fEl2R5emxF9"],["Blanco","13PrTCq9bz_PFAhbxXtlpflKJ8PvvwapD"],["Lavanda","11dinsAvScGaHTBZkIyjGe-JvF_K_0eBF"],["Negro","13e9zMXdSyG4Unk-KCmFvzQdd087XKaCn"],["Verde","1e9X9xdtBBtr_wMTF2EXlq--urak2RqWz"]]},{"label":"iPhone Air (17 Air)","models":["iPhone Air","iPhone 17 Air"],"photos":[["Azul","1IgrVv64HE5n18WNTf6hpsnTp2NQ_iR0P"],["Blanco","1qZSlV6pQt86h79kPi61-nJ_qinLqbLcu"],["Dorado","1spLiW_l0ai8TvWDxPpX_KdUXs82QL_V-"],["Negro","1zXVPEQ13PnERXF2j3go4jyOxnP2VrU9c"]]},{"label":"iPhone 17 Pro / Pro Max","models":["iPhone 17 Pro","iPhone 17 Pro Max"],"photos":[["Azul","1VSVRJwYR4CQWkQ5bEMR8IH94A-9WCjeD"],["Naranja","1zQa32dEYwLC7Qh5BdwnV-tPaXqsMF3dh"],["Plata","1e-Mhgykozx3rIM-KjXG1UJMzyrwGNylZ"]]},{"label":"iPhone 17e","models":["iPhone 17e"],"photos":[["Blanco","1zBwl1ldG4Ierb602wdABA3yfSdJHVmSY"],["Negro","1t5Bgm9sRWr5dWLk5130Y1_f2e3h_aRDG"],["Rosa","1gJGoeJGFwqyNiui_I1cJn71Fa0Rv2tP4"]]},{"label":"iPhone 18 Pro / Pro Max","models":["iPhone 18 Pro","iPhone 18 Pro Max"],"photos":[["Blanco","1JfJAILFHS7R-TiOzoTZsBmXdL9F7Ikdx"],["Burdeos","1FWC-47j6VxQvAbqgWegN3M1NnMDIqOxT"],["Celeste","1z7puE1uc4SbWdWMVtcFM8IN9-OWPe9Q6"],["Negro","11uqTbq47ylwGLbFO4pyf4YJ350ajf3Bk"]]}];
+const photoColorAliases={
+  'iPhone 11 Pro / Pro Max':{'gris':'gris espacial','space gray':'gris espacial','dorado':'oro','silver':'plata'},
+  'iPhone 12 Pro / Pro Max':{'azul pacifico':'azul','dorado':'oro','gris espacial':'grafito','silver':'plata'},
+  'iPhone 13':{'blanco estrella':'blanco','starlight':'blanco','negro':'medianoche','midnight':'medianoche'},
+  'iPhone 13 Pro / Pro Max':{'sierra blue':'azul sierra','azul':'azul sierra','dorado':'oro','silver':'plata'},
+  'iPhone 14 / 14 Plus':{'blanco estrella':'blanco','starlight':'blanco','negro':'medianoche','midnight':'medianoche'},
+  'iPhone 14 Pro / Pro Max':{'plata':'blanco','silver':'blanco','negro':'negro espacial','morado':'morado oscuro','dorado':'oro'},
+  'iPhone 15 Pro / Pro Max':{'negro':'titanio negro','blanco':'titanio blanco','azul':'titanio azul','azul titanium':'titanio azul','azul titanio':'titanio azul','natural':'titanio natural'},
+  'iPhone 16 / 16 Plus':{'teal':'verde','verde azulado':'verde','azul ultramar':'ultramarino','ultramar':'ultramarino','ultramarine':'ultramarino'},
+  'iPhone 16 Pro / Pro Max':{'negro':'titanio negro','blanco':'titanio blanco','natural':'titanio natural','desierto':'titanio desierto','desert titanium':'titanio desierto'},
+  'iPhone 17':{'morado':'lavanda'},
+  'iPhone 17 Pro / Pro Max':{'azul profundo':'azul','naranja cosmico':'naranja','silver':'plata'},
+};
+const photoKey=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+function colorPhotoFor(model,color){
+  const group=colorPhotoCatalog.find(g=>g.models.some(m=>photoKey(m)===photoKey(model)));
+  if(!group)return '';
+  const key=photoKey(color),alias=photoColorAliases[group.label]?.[key]||key;
+  const photo=group.photos.find(([name])=>photoKey(name)===alias);
+  return photo?'https://drive.google.com/thumbnail?id='+photo[1]+'&sz=w1200':'';
+}
+function photoSize(url,size){
+  const u=new URL(url);if(u.hostname==='drive.google.com')u.searchParams.set('sz','w'+size);return u.href;
+}
+function alternateDrive(url,size){
+  if(!url)return '';const u=new URL(url),id=u.hostname==='drive.google.com'&&u.searchParams.get('id');
+  return id?'https://lh3.googleusercontent.com/d/'+id+'=w'+size:'';
+}
+function thumbFailure(img){
+  if(img.dataset.fallback){const fallback=img.dataset.fallback;img.dataset.fallback='';img.src=fallback;return;}
+  img.hidden=true;img.parentElement.querySelector('.color-swatch').hidden=false;
+}
+function galleryMainPhoto(p,extra=''){
+  const c=p.colors[p.activeColor];
+  return c?.image?catalogPhoto(c.image,p.model,extra,c.name):catalogPhoto(p.image,p.model,extra);
+}
+function colorGallery(p){
+  return '<div class="color-gallery" aria-label="Colores disponibles">'+p.colors.map((c,i)=>{
+    const swatch='<span class="color-swatch" style="background:'+c.bg+'" '+(c.image?'hidden':'')+'></span>';
+    const image=c.image?'<img src="'+escapeHtml(photoSize(c.image,200))+'" data-fallback="'+escapeHtml(alternateDrive(c.image,200))+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="thumbFailure(this)">':'';
+    const inner='<span class="color-thumb">'+image+swatch+'</span><span>'+c.name+'</span>';
+    return c.image?'<button type="button" class="color-choice" aria-label="Ver foto: '+c.name+'" aria-pressed="'+(p.activeColor===i)+'" data-color-index="'+i+'" onclick="selectProductPhoto(event,this,'+p.id+')">'+inner+'</button>':'<span class="color-choice no-photo" title="Foto de este color no disponible">'+inner+'</span>';
+  }).join('')+'</div>';
+}
+function selectProductPhoto(event,button,id){
+  event.stopPropagation();
+  const p=[...sealed_new,...exhibicion,...used].find(item=>item.id===id);
+  const i=Number(button.dataset.colorIndex);
+  if(!p?.colors[i]?.image)return;
+  p.activeColor=i;
+  const scope=button.closest('.product-card')||document.getElementById('modal-body');
+  const old=scope.querySelector('.product-photo');
+  old.outerHTML=galleryMainPhoto(p,old.classList.contains('detail-photo')?'detail-photo':'');
+  scope.querySelectorAll('button.color-choice').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.colorIndex)===i)));
+  if(scope.id==='modal-body')document.querySelectorAll('.product-card').forEach(card=>{
+    const match=Array.from(card.querySelectorAll('button.color-choice')).find(b=>b.getAttribute('onclick')==='selectProductPhoto(event,this,'+id+')');
+    if(!match)return;
+    card.querySelector('.product-photo').outerHTML=galleryMainPhoto(p);
+    card.querySelectorAll('button.color-choice').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.colorIndex)===i)));
+  });
+}
+
+function catalogPhoto(value,escapedAlt='',extraClass='',color=''){
  const url=productImageUrl(value);
  const reference=url && ['drive.google.com','cdsassets.apple.com','lh3.googleusercontent.com'].includes(new URL(url).hostname);
- const fallback=reference && new URL(url).hostname==='drive.google.com'?(referenceFallbacks[escapedAlt]||''):'';
- return '<div class="product-photo '+extraClass+'">'+(url?'<img src="'+escapeHtml(url)+'" data-fallback="'+escapeHtml(fallback)+'" alt="'+escapedAlt+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="catalogPhotoFailure(this)">':'')+'<span class="product-photo-empty" '+(url?'hidden':'')+'>Foto no disponible</span><span class="product-photo-note" '+(reference?'':'hidden')+'>Imagen referencial</span></div>';
+ const fallback=reference && new URL(url).hostname==='drive.google.com'?(color?alternateDrive(url,1200):(referenceFallbacks[escapedAlt]||'')):'';
+ return '<div class="product-photo '+extraClass+'">'+(url?'<img src="'+escapeHtml(url)+'" data-fallback="'+escapeHtml(fallback)+'" alt="'+escapedAlt+(color?' '+color:'')+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="catalogPhotoFailure(this)">':'')+'<span class="product-photo-empty" '+(url?'hidden':'')+'>Foto no disponible</span><span class="product-photo-note" '+(reference?'':'hidden')+'>Imagen referencial'+(color?' · '+color:'')+'</span></div>';
 }
 function buildCard(p, type) {
   const msg = `Hola! Me interesa el ${p.brand} ${p.model} ${p.storage}. ¿Está disponible?`;
@@ -1208,13 +1285,13 @@ function buildCard(p, type) {
   return `<div class="product-card reveal" onclick="openModal(${p.id},'${type}')">
     ${p.sale ? `<div class="sale-tag"><span class="tag-dot"></span>${p.saleLabel}</div>` : ''}
     <div class="corner-badge ${type}">${type==='sellado'?'SELLADO':type==='exhibicion'?'EXHIB.':'SEMI'}</div>
-    ${catalogPhoto(p.image,p.model)}
+    ${galleryMainPhoto(p)}
     <div class="card-body">
       <div class="card-brand">${p.brand}</div>
       <div class="card-model">${p.model.replace(p.brand+' ','')}</div>
       <div class="card-specs"><span class="spec-pill">${p.storage}</span></div>
       ${priceStr}
-      <div class="card-colors">${p.colors.map(c=>`<span class="color-chip" style="background:${c.bg};color:${c.text}">${c.name}</span>`).join('')}</div>
+      <div class="card-colors">${colorGallery(p)}</div>
       <p class="card-gifts">
         <strong>Gratis con cada compra</strong>
         Cubo de 20 W, cable, lámina de vidrio, case y algunos regalos extra.
@@ -1248,8 +1325,10 @@ async function loadStoreCatalog(){
         accessories.push({id:row.id,title:name,type:brand,priceUsd:row.price,promo,image:row.image_url});
       }else{
         const group=row.category==='sellado'?sealed_new:exhibicion;
-        group.push({id:row.id,model:name,brand,storage:escapeHtml(row.storage),price:row.price,sale:!!promo,saleLabel:promo,image:row.image_url,
-          colors:row.colors.map(c=>({name:escapeHtml(c.name),bg:hex(c.bg),text:hex(c.text)}))});
+        const colors=(Array.isArray(row.colors)?row.colors:[]).map(c=>({name:escapeHtml(c.name),bg:hex(c.bg),text:hex(c.text),image:productImageUrl(c.image_url)||colorPhotoFor(row.name,c.name)}));
+        const main=productImageUrl(row.image_url);
+        const activeColor=main?colors.findIndex(c=>c.image&&productImageUrl(c.image)===main):colors.findIndex(c=>c.image);
+        group.push({id:row.id,model:name,brand,storage:escapeHtml(row.storage),price:row.price,sale:!!promo,saleLabel:promo,image:row.image_url,colors,activeColor});
       }
     }
     renderSealed(); renderUsed(); renderAccessories();
@@ -1298,7 +1377,7 @@ function openModal(id, type) {
   document.getElementById('modal-body').innerHTML = `
     <div class="m-tag">${p.brand} · ${type==='sellado'?'SELLADO':type==='exhibicion'?'EXHIBICIÓN':'SEMINUEVO'}</div>
     <h2 class="m-title">${p.model}</h2>
-    ${catalogPhoto(p.image,p.model,'detail-photo')}
+    ${galleryMainPhoto(p,'detail-photo')}
     <div class="m-chips"><span class="m-chip">${p.storage}</span></div>
     ${p.price ? `<div class="m-prices" style="margin:14px 0"><div class="m-pbox"><div class="cur">Precio</div><div class="num">S/ ${p.price.toLocaleString()}</div></div></div>` : ''}
     <div class="m-grid">
@@ -1306,7 +1385,7 @@ function openModal(id, type) {
       <div class="m-info"><div class="lbl">Almacenamiento</div><div class="val">${p.storage}</div></div>
       <div class="m-info"><div class="lbl">Estado</div><div class="val">${type==='sellado'?'Sellado · Gtía 12m':type==='exhibicion'?'Exhibición':'Seminuevo · Gtía 3m'}</div></div>
     </div>
-    <div class="m-colors">${p.colors.map(c=>`<span class="m-cc" style="background:${c.bg};color:${c.text}">${c.name}</span>`).join('')}</div>
+    <div class="m-colors">${colorGallery(p)}</div>
     <div class="m-extras">
       ${type==='sellado'?'<div class="m-extra-item">✅ Garantía de fábrica 12 meses</div>':type==='exhibicion'?'<div class="m-extra-item">🏷️ Precio de exhibición</div>':'<div class="m-extra-item">🔧 Garantía de 3 meses</div>'}
       <div class="m-extra-item">📱 Puedes dejar tu iPhone como forma de pago</div>
