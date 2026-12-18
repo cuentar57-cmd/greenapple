@@ -420,7 +420,7 @@ dialog button:not([type]){background:var(--accent);color:white}
 <main class="workspace"><h1>Catálogo GreenApple</h1><select id="filter" aria-label="Filtrar catálogo"><option value="">Todos</option><option value="sellado">Sellados</option><option value="exhibicion">Exhibición</option><option value="accesorio">Accesorios</option></select><p id="notice" role="status"></p><div id="list"></div></main></div>
 <dialog id="editor"><form id="product"><h2>Producto</h2><label>Sección<select name="category"><option value="sellado">Sellados</option><option value="exhibicion">Exhibición</option><option value="accesorio">Accesorios</option></select></label>
 <label>Modelo o nombre<input name="name" required></label><label>Marca o tipo de accesorio<input name="brand" required></label><label>Precio en soles<input name="price" type="number" step=".01" min="0" required></label>
-<div id="phone"><label>Almacenamiento<input name="storage"></label><label>Colores (separados por coma)<input name="colors"></label></div><label>Texto de promoción<input name="promo"></label><section class="product-photo-editor" aria-label="Foto del producto">
+<div id="phone"><label>Almacenamiento<input name="storage"></label><label>Color del equipo<input name="colors" list="modelColors" placeholder="Ej. Titanio blanco" autocomplete="off"><datalist id="modelColors"></datalist></label><p style="font-size:.78rem;color:#b9d3c3">Cargá un equipo por color. Los colores del mismo modelo, capacidad y estado se agrupan en la tienda.</p></div><label>Texto de promoción<input name="promo"></label><section class="product-photo-editor" aria-label="Foto del producto">
 <h3>Foto del producto</h3>
 <div id="drivePicker"><h4>Biblioteca de Google Drive</h4><a href="https://drive.google.com/drive/folders/150Fg6hT6JXzctvRiVeucgInCX4adyzUJ" target="_blank" rel="noopener noreferrer">Abrir carpeta original · 78 fotos</a><label>Seleccioná el modelo<select id="driveModel" aria-label="Modelo de la foto"><option value="">Elegí un modelo</option></select></label><p id="driveHint" role="status"></p><div id="driveGrid" class="drive-images" aria-label="Fotos por color"></div></div>
 <label>Subir una foto<input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp,image/avif"></label>
@@ -524,8 +524,8 @@ async function refreshAll(){
 }
 const labels={sellado:'Sellado',exhibicion:'Exhibición',accesorio:'Accesorio'};
 function render(){
-  $('list').innerHTML=rows.filter(r=>!$('filter').value||r.category===$('filter').value).map(r=>
-    '<article class="entry">'+(productImageUrl(r.image_url)?'<img class="entry-photo" src="'+escapeHtml(productImageUrl(r.image_url))+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true">':'')+'<strong>'+escapeHtml(r.name)+' '+escapeHtml(r.storage)+'</strong><span>'+labels[r.category]+' · S/ '+r.price+(r.visible?'':' · Oculto')+'</span><button onclick="openModal('+r.id+')">Editar</button><button onclick="removeRow('+r.id+')">Eliminar</button></article>').join('')||'Sin productos';
+  $('list').innerHTML=rows.filter(r=>!$('filter').value||r.category===$('filter').value).sort((a,b)=>a.category.localeCompare(b.category)||a.name.localeCompare(b.name,'es',{numeric:true})||a.storage.localeCompare(b.storage,'es',{numeric:true})||(a.colors[0]?.name||'').localeCompare(b.colors[0]?.name||'','es')).map(r=>
+    '<article class="entry">'+(productImageUrl(r.image_url)?'<img class="entry-photo" src="'+escapeHtml(productImageUrl(r.image_url))+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true">':'')+'<strong>'+escapeHtml(r.name)+' '+escapeHtml(r.storage)+(r.category!=='accesorio'?' · '+escapeHtml(r.colors.map(c=>c.name).join(', ')||'Sin color'):'')+'</strong><span>'+labels[r.category]+' · S/ '+r.price+(r.visible?'':' · Oculto')+'</span><button onclick="openModal('+r.id+')">Editar</button><button onclick="removeRow('+r.id+')">Eliminar</button></article>').join('')||'Sin productos';
 }
 $('filter').onchange=render;
 const form=$('product'),fields=form.elements,editor=$('editor');
@@ -549,19 +549,21 @@ function markDriveChoice(){
 }
 function renderDrivePicker(){
  driveGrid.replaceChildren();
+ $('modelColors').replaceChildren();
  drivePicker.hidden=fields.category.value==='accesorio';
  if(drivePicker.hidden)return;
  const i=driveModel.value===''?-1:Number(driveModel.value),group=driveCatalog[i];
  if(!group){driveHint.textContent='Elegí un modelo para ver las fotos disponibles por color.';return;}
  driveHint.textContent=group.photos.length+' fotos disponibles.'+(group.models.length>1?' Imágenes de referencia compartidas entre variantes; comprobá que correspondan al producto.':' Elegí la foto del color que quieras mostrar.');
  for(const [color,id] of group.photos){
+  const option=document.createElement('option');option.value=color;$('modelColors').appendChild(option);
   const button=document.createElement('button');button.type='button';button.className='drive-image';button.dataset.photo=id;
   button.setAttribute('aria-label',group.label+' · '+color);button.setAttribute('aria-pressed','false');
   const img=document.createElement('img');img.alt=group.label+' '+color;img.loading='lazy';img.referrerPolicy='no-referrer';img.src=driveImage(id,400);
   img.onerror=()=>{if(img.dataset.retried){img.hidden=true;return;}img.dataset.retried='1';img.src='https://lh3.googleusercontent.com/d/'+id+'=w400';};
   const title=document.createElement('span');title.textContent=color;
   button.append(img,title);
-  button.addEventListener('click',()=>{photoFile.value='';fields.image_url.value=driveImage(id);previewPhoto();markDriveChoice();photoStatus.textContent='Foto seleccionada: '+color+'. Guardá el producto para publicarla.';});
+  button.addEventListener('click',()=>{if(!fields.colors.value.trim())fields.colors.value=color;photoFile.value='';fields.image_url.value=driveImage(id);previewPhoto();markDriveChoice();photoStatus.textContent='Foto seleccionada: '+color+'. Guardá el producto para publicarla.';});
   driveGrid.appendChild(button);
  }
  markDriveChoice();
@@ -601,7 +603,7 @@ async function uploadProductPhoto(file){
  if(!response.ok){const e=await response.json().catch(()=>({}));throw Error(e.message||e.error||'No se pudo subir la foto.');}
  return SUPABASE_URL+'/storage/v1/object/public/green-product-photos/'+path;
 }
-fields.category.onchange=()=>{$('phone').hidden=fields.category.value==='accesorio';syncDriveModel();};
+fields.category.onchange=()=>{const accessory=fields.category.value==='accesorio';$('phone').hidden=accessory;fields.colors.required=!accessory;fields.storage.required=!accessory;syncDriveModel();};
 function openModal(id){
   editing=rows.find(r=>r.id===id);form.reset();$('formError').textContent='';
   if(editing){
@@ -620,8 +622,11 @@ form.onsubmit=async event=>{
   try{
     const data=Object.fromEntries(new FormData(form));data.price=Number(data.price);data.visible=data.visible==='true';
     const known=rows.flatMap(r=>r.colors);
-    data.colors=data.category==='accesorio'?[]:data.colors.split(',').map(x=>x.trim()).filter(Boolean).map(name=>
-      (editing?.colors||[]).concat(known).find(c=>c.name===name)||{name,bg:'#33443b',text:'#fff'});
+    const color=String(data.colors||'').trim();
+    if(data.category!=='accesorio'&&(!color||color.includes(',')))throw Error('Ingresá un solo color por producto. Creá otro registro para cada color.');
+    const previous=(editing?.colors||[]).concat(known).find(c=>c.name.toLowerCase()===color.toLowerCase());
+    data.colors=data.category==='accesorio'?[]:[{name:color,bg:previous?.bg||'#33443b',text:previous?.text||'#fff'}];
+    data.name=data.name.trim();data.brand=data.brand.trim();data.storage=data.storage.trim();
     if(data.category==='accesorio')data.storage='';
     const file=photoFile.files[0];
     if(file){
