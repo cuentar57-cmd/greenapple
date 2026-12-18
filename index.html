@@ -257,11 +257,9 @@ body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--t);min-hei
 .product-photo{width:100%;height:clamp(116px,25vw,220px);display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--bd);border-radius:12px;margin:9px 0 15px;overflow:hidden}
 .product-photo[hidden],[data-variant-price][hidden],[data-variant-promo][hidden]{display:none!important}
 .product-photo{position:relative}
-.product-photo img[hidden],.product-photo-empty[hidden],.product-photo-note[hidden]{display:none}
+.product-photo img[hidden],.product-photo-empty[hidden]{display:none}
 .product-photo-empty{display:flex;flex-direction:column;align-items:center;gap:9px;color:#75827a;font-size:.72rem;font-weight:700;text-align:center}
 .product-photo-empty::before{content:'📷';font-size:1.55rem;filter:grayscale(1);opacity:.65}
-.product-photo-note{position:absolute;bottom:5px;right:6px;font-size:.61rem;font-weight:700;color:#536159;background:#ffffffdf;border-radius:5px;padding:2px 5px}
-.product-photo:has(.product-photo-note:not([hidden])) img{padding-bottom:22px}
 .product-photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;padding:8px;box-sizing:border-box}
 .product-photo.detail-photo{height:230px;margin:14px 0}
 .acc-card .product-photo{height:clamp(110px,20vw,180px)}
@@ -1207,7 +1205,6 @@ function catalogPhotoFailure(img){
  if(fallback){img.dataset.fallback='';img.src=fallback;return;}
  img.hidden=true;
  img.parentElement.querySelector('.product-photo-empty').hidden=false;
- img.parentElement.querySelector('.product-photo-note').hidden=true;
 }
 
 const colorPhotoCatalog=[{"label":"iPhone 11","models":["iPhone 11"],"photos":[["Negro","1MejsDgSAgkEF43yv2KqMJzIT1gUVwCfu"],["Amarillo","1kWjhYAhaLZr0Teuilzttw6bDoltH2RKK"],["Blanco","1hlLUx-AEORT_EMh3URmcmRTK8zzC_ASw"],["Morado","1gvx1nXiuXHcbX4KIn08VjW6Y552X74o3"],["Rojo","1Ph7qc6kUdkC20QKs9iIe-fSUO1HpzQ8w"],["Verde","1Osd2heXnj14wqr2xWHA17xnIk0u3Ie1V"]]},{"label":"iPhone 11 Pro / Pro Max","models":["iPhone 11 Pro","iPhone 11 Pro Max"],"photos":[["Verde","1P7EcFlEnZABiehwJ-1IsP3Dz3lkx6ie4"],["Gris espacial","1-d7T8UkIBHQeYwe4wh5a1PxxyiLdGl0W"],["Oro","1x4ixsGrnC9adMiDO5K5dbch3x-rO3p2B"],["Plata","1rDPAdOgfcnla9E0wGzFnoqraOxuZV070"]]},{"label":"iPhone 12","models":["iPhone 12"],"photos":[["Azul","1nB4pJw5O7LFHXnEolhuzF-zyvLzkVRTc"],["Blanco","1cYWcp9MhxKVaVY050-D_okM9ppfbbvpe"],["Morado","1E55Vc0vsrMtGzu_rUwOF7MmEEuQ4CiGx"],["Negro","1FH_YGHAZ-uQDPdXhzylfKXx5XjGZ8S-7"],["Rojo","1ldWUOB3-ep3dM8GnglaQXt3N1ugJvfCl"],["Verde","1iJ8oaa8CKwaD_Oq3iNH9TaFEsxrdJv4d"]]},{"label":"iPhone 12 Pro / Pro Max","models":["iPhone 12 Pro","iPhone 12 Pro Max"],"photos":[["Azul","1HtN80SQzndry1HACkqsoZuHnRVpDXtJn"],["Grafito","1gZzDI50369F9yxHi-BoJieIrhxcoX6b8"],["Oro","1D7qsMGv7xU9Gz83MDYw0Hj27rxRrzBb0"],["Plata","1I3WOa1pHk8VYqHH9Rur7z71CDQ_E6GNU"]]},{"label":"iPhone 13","models":["iPhone 13"],"photos":[["Azul","1353U9MbFfW5F3klwEQDzc6u0cUaCV_xA"],["Blanco","1IgP1NjK0Y8Z2-Y975ASjpnGQaRBKFe6f"],["Medianoche","1GqieiC9DwfZo3NC4nqlbMVoJIDnRIRS9"],["Rojo","1bm95iSal4ifurI1GaU8Z-PptsDpfhRAQ"],["Rosa","1im10-fS-HWKj0tv70MxTtWQI-GuLc4kD"],["Verde","16CiErbhxlXYhNwRrpymUTBKMJV964_jP"]]},{"label":"iPhone 13 Pro / Pro Max","models":["iPhone 13 Pro","iPhone 13 Pro Max"],"photos":[["Azul Sierra","18zBx9WyH4VJJ9OZSNynXTUs5Dddjr-V-"],["Grafito","1hauEFz9uoGUZyEOOsFyc7YCjo8yhhz6V"],["Oro","1OPZnvcoW4Nq6RL_m1MMjzKbq7PTnJTcM"],["Plata","1ZsAX3LDcg2kYfRxoEzCOySwuDFuP8wEo"],["Verde","1euIn0vCYOZ7ebpRcj5XANEtRWudOkYRL"]]},{"label":"iPhone 14 / 14 Plus","models":["iPhone 14","iPhone 14 Plus"],"photos":[["Amarillo","1hy2m3VLB-5sGm7O5_ODXCyvfYhy3uian"],["Azul","1D6ZNJ_az31uPhIPkwqW7PM2RO4Upl-2I"],["Blanco","1AucVO6rJJBqTnJ0TekCsYxcRPxF05rkc"],["Medianoche","1eUiv-KrLosZtWH1yWyKF5OTegQ6vSVtH"],["Morado","1pe5pKtEdNJL741miDCPgJJycIUgBPhFi"],["Rojo","1rL0oey2e1kvwXW6NM3C7U1A9WoLbDk39"]]},{"label":"iPhone 14 Pro / Pro Max","models":["iPhone 14 Pro","iPhone 14 Pro Max"],"photos":[["Blanco","1aQxHM0qUzL1nOnKnQtssbj5vgo30lllK"],["Morado oscuro","1zuvO99Rmq_e38n-xEQVO5UvgU38FLpuF"],["Negro espacial","1cOh350R7aWrRwlm66QpsLyNpv8-gkgiI"],["Oro","1qWZnP0ysJXiZd9D_p8kvakYn1aOp5yWC"]]},{"label":"iPhone 15 / 15 Plus","models":["iPhone 15","iPhone 15 Plus"],"photos":[["Amarillo","13xVupNC1nFKuQ4PVJuhhUkenLb-DJH-I"],["Azul","1ZRUxp6WKOI51C3vWIDer3_ogmfUQLlvD"],["Negro","1McjEmGnXNccXfCkjBCwEjL5DORVI-zqw"],["Rosa","1J7PNEXVTQYdbIchR0OHf_G6nKlfwNKC5"],["Verde","1t9BBbDRZ7WjixM0J_yne5vFGibgnDEQn"]]},{"label":"iPhone 15 Pro / Pro Max","models":["iPhone 15 Pro","iPhone 15 Pro Max"],"photos":[["Titanio azul","1lNX12Ijqw6SZARjCjirL4fW4V_TAYHty"],["Titanio blanco","1iNlZvJfF0Wk2gZla3NSiHwigNsbXsUJf"],["Titanio natural","1XWUF9nMRbe60Y0xa3irY14TIVvWIkz8l"],["Titanio negro","1sBVDzDRWLHOA8mFlIJKD-81v6bPC0RlA"]]},{"label":"iPhone 16 / 16 Plus","models":["iPhone 16","iPhone 16 Plus"],"photos":[["Blanco","1y0bY2Jr8ffMfP7iWxe54CvIQqjgrAEjb"],["Negro","1MAhA551JigYIFdSq2ghkUjdq7vLlP-9-"],["Rosa","14FrbyPjtFvEY2ApY-Q5RV7xiRrnvUREP"],["Ultramarino","1wke2r2uweEQ6ctzKHwFtcnixj_nP6TpZ"],["Verde","1Bh6Fdr26q4W8bbf7X2wlDYBpZGdHFZp-"]]},{"label":"iPhone 16 Pro / Pro Max","models":["iPhone 16 Pro","iPhone 16 Pro Max"],"photos":[["Titanio desierto","1HUC9bXCVHNvtspAzUyAQyUsKY-ZKFxt5"],["Titanio blanco","1j6sbCjDsSV03qdwWDYeYfQq5MLcEdJAC"],["Titanio natural","1H_vNsNbBc-uYsDnWYMgv1xWPwwg6SbqD"],["Titanio negro","1RshGiDH0PuFlYW7cezgkjbHh2cxDVLq8"]]},{"label":"iPhone 17","models":["iPhone 17"],"photos":[["Azul","1QcsFeCpjmbMV08drAIcL0fEl2R5emxF9"],["Blanco","13PrTCq9bz_PFAhbxXtlpflKJ8PvvwapD"],["Lavanda","11dinsAvScGaHTBZkIyjGe-JvF_K_0eBF"],["Negro","13e9zMXdSyG4Unk-KCmFvzQdd087XKaCn"],["Verde","1e9X9xdtBBtr_wMTF2EXlq--urak2RqWz"]]},{"label":"iPhone Air (17 Air)","models":["iPhone Air","iPhone 17 Air"],"photos":[["Azul","1IgrVv64HE5n18WNTf6hpsnTp2NQ_iR0P"],["Blanco","1qZSlV6pQt86h79kPi61-nJ_qinLqbLcu"],["Dorado","1spLiW_l0ai8TvWDxPpX_KdUXs82QL_V-"],["Negro","1zXVPEQ13PnERXF2j3go4jyOxnP2VrU9c"]]},{"label":"iPhone 17 Pro / Pro Max","models":["iPhone 17 Pro","iPhone 17 Pro Max"],"photos":[["Azul","1VSVRJwYR4CQWkQ5bEMR8IH94A-9WCjeD"],["Naranja","1zQa32dEYwLC7Qh5BdwnV-tPaXqsMF3dh"],["Plata","1e-Mhgykozx3rIM-KjXG1UJMzyrwGNylZ"]]},{"label":"iPhone 17e","models":["iPhone 17e"],"photos":[["Blanco","1zBwl1ldG4Ierb602wdABA3yfSdJHVmSY"],["Negro","1t5Bgm9sRWr5dWLk5130Y1_f2e3h_aRDG"],["Rosa","1gJGoeJGFwqyNiui_I1cJn71Fa0Rv2tP4"]]},{"label":"iPhone 18 Pro / Pro Max","models":["iPhone 18 Pro","iPhone 18 Pro Max"],"photos":[["Blanco","1JfJAILFHS7R-TiOzoTZsBmXdL9F7Ikdx"],["Burdeos","1FWC-47j6VxQvAbqgWegN3M1NnMDIqOxT"],["Celeste","1z7puE1uc4SbWdWMVtcFM8IN9-OWPe9Q6"],["Negro","11uqTbq47ylwGLbFO4pyf4YJ350ajf3Bk"]]}];
@@ -1222,7 +1219,7 @@ const photoColorAliases={
   'iPhone 16 / 16 Plus':{'teal':'verde','verde azulado':'verde','azul ultramar':'ultramarino','ultramar':'ultramarino','ultramarine':'ultramarino'},
   'iPhone 16 Pro / Pro Max':{'negro':'titanio negro','blanco':'titanio blanco','natural':'titanio natural','desierto':'titanio desierto','desert titanium':'titanio desierto'},
   'iPhone 17':{'morado':'lavanda'},
-  'iPhone 17 Pro / Pro Max':{'azul profundo':'azul','naranja cosmico':'naranja','silver':'plata'},
+  'iPhone 17 Pro / Pro Max':{'azul profundo':'azul','naranja cosmico':'naranja','silver':'plata','titanio negro':'azul','titanio blanco':'plata','negro':'azul','blanco':'plata'},
 };
 const photoKey=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 function colorPhotoFor(model,color){
@@ -1246,7 +1243,12 @@ function thumbFailure(img){
 function variantOf(p){return p.colors[p.activeColor]||p.colors[0]||{id:p.id,price:p.price,promo:p.saleLabel,name:'',image:p.image};}
 function galleryMainPhoto(p,extra=''){
   const c=variantOf(p);
-  return c.image?catalogPhoto(c.image,p.model,extra,c.name):catalogPhoto(c.reference||'',p.model,extra);
+  let imageColor=c.name;
+  if(/^iphone 17 pro(?: max)?$/i.test(p.model)&&c.image){
+    if(['titanio negro','negro'].includes(photoKey(c.name))&&c.image===colorPhotoFor(p.model,'Azul'))imageColor='Azul profundo';
+    if(['titanio blanco','blanco'].includes(photoKey(c.name))&&c.image===colorPhotoFor(p.model,'Plata'))imageColor='Plata';
+  }
+  return c.image?catalogPhoto(c.image,p.model,extra,imageColor):catalogPhoto(c.reference||'',p.model,extra);
 }
 function colorGallery(p){
   return '<div class="color-gallery" aria-label="Colores disponibles">'+p.colors.map((c,i)=>{
@@ -1308,7 +1310,7 @@ function catalogPhoto(value,escapedAlt='',extraClass='',color=''){
  const url=productImageUrl(value);
  const reference=url && ['drive.google.com','cdsassets.apple.com','lh3.googleusercontent.com'].includes(new URL(url).hostname);
  const fallback=reference && new URL(url).hostname==='drive.google.com'?(color?alternateDrive(url,1200):(referenceFallbacks[escapedAlt]||'')):'';
- return '<div class="product-photo '+extraClass+'">'+(url?'<img src="'+escapeHtml(url)+'" data-fallback="'+escapeHtml(fallback)+'" alt="'+escapedAlt+(color?' '+color:'')+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="catalogPhotoFailure(this)">':'')+'<span class="product-photo-empty" '+(url?'hidden':'')+'>Foto no disponible</span><span class="product-photo-note" '+(reference?'':'hidden')+'>Imagen referencial'+(color?' · '+color:'')+'</span></div>';
+ return '<div class="product-photo '+extraClass+'">'+(url?'<img src="'+escapeHtml(url)+'" data-fallback="'+escapeHtml(fallback)+'" alt="'+escapedAlt+(color?' '+color:'')+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="catalogPhotoFailure(this)">':'')+'<span class="product-photo-empty" '+(url?'hidden':'')+'>Foto no disponible</span></div>';
 }
 function buildCard(p, type) {
   const c=variantOf(p),msg=colorMessage(p,type);
