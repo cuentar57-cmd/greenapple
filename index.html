@@ -256,6 +256,12 @@ body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--t);min-hei
 /* Product photos */
 .product-photo{width:100%;height:clamp(116px,25vw,220px);display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--bd);border-radius:12px;margin:9px 0 15px;overflow:hidden}
 .product-photo[hidden]{display:none}
+.product-photo{position:relative}
+.product-photo img[hidden],.product-photo-empty[hidden],.product-photo-note[hidden]{display:none}
+.product-photo-empty{display:flex;flex-direction:column;align-items:center;gap:9px;color:#75827a;font-size:.72rem;font-weight:700;text-align:center}
+.product-photo-empty::before{content:'📷';font-size:1.55rem;filter:grayscale(1);opacity:.65}
+.product-photo-note{position:absolute;bottom:5px;right:6px;font-size:.61rem;font-weight:700;color:#536159;background:#ffffffdf;border-radius:5px;padding:2px 5px}
+.product-photo:has(.product-photo-note:not([hidden])) img{padding-bottom:22px}
 .product-photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;padding:8px;box-sizing:border-box}
 .product-photo.detail-photo{height:230px;margin:14px 0}
 .acc-card .product-photo{height:clamp(110px,20vw,180px)}
@@ -1181,13 +1187,33 @@ const waIconSVG = `<svg viewBox="0 0 24 24" fill="currentColor" width="16" heigh
 
 function waLink(msg) { return `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`; }
 
+// A stable photo area for every product, including missing or failed images.
+const referenceFallbacks={
+ 'iPhone 13 Pro':'https://cdsassets.apple.com/live/7WUAS350/images/iphone/2022-spring-iphone13-pro-colors.png',
+ 'iPhone 14 Pro':'https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-14-pro-colors.png',
+ 'iPhone 15 Pro':'https://cdsassets.apple.com/live/7WUAS350/images/iphone/fall-2023-iphone-colors-iphone-15-pro.png',
+ 'iPhone 17':'https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-17-colors.png'
+};
+function catalogPhotoFailure(img){
+ const fallback=img.dataset.fallback;
+ if(fallback){img.dataset.fallback='';img.src=fallback;return;}
+ img.hidden=true;
+ img.parentElement.querySelector('.product-photo-empty').hidden=false;
+ img.parentElement.querySelector('.product-photo-note').hidden=true;
+}
+function catalogPhoto(value,escapedAlt='',extraClass=''){
+ const url=productImageUrl(value);
+ const reference=url && ['drive.google.com','cdsassets.apple.com','lh3.googleusercontent.com'].includes(new URL(url).hostname);
+ const fallback=reference && new URL(url).hostname==='drive.google.com'?(referenceFallbacks[escapedAlt]||''):'';
+ return '<div class="product-photo '+extraClass+'">'+(url?'<img src="'+escapeHtml(url)+'" data-fallback="'+escapeHtml(fallback)+'" alt="'+escapedAlt+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="catalogPhotoFailure(this)">':'')+'<span class="product-photo-empty" '+(url?'hidden':'')+'>Foto no disponible</span><span class="product-photo-note" '+(reference?'':'hidden')+'>Imagen referencial</span></div>';
+}
 function buildCard(p, type) {
   const msg = `Hola! Me interesa el ${p.brand} ${p.model} ${p.storage}. ¿Está disponible?`;
   const priceStr = p.price ? `<div class="card-price"><span class="price-cur">S/</span>${p.price.toLocaleString()}</div>` : '';
   return `<div class="product-card reveal" onclick="openModal(${p.id},'${type}')">
     ${p.sale ? `<div class="sale-tag"><span class="tag-dot"></span>${p.saleLabel}</div>` : ''}
     <div class="corner-badge ${type}">${type==='sellado'?'SELLADO':type==='exhibicion'?'EXHIB.':'SEMI'}</div>
-    ${productPhotoMarkup(p.image,p.model)}
+    ${catalogPhoto(p.image,p.model)}
     <div class="card-body">
       <div class="card-brand">${p.brand}</div>
       <div class="card-model">${p.model.replace(p.brand+' ','')}</div>
@@ -1250,7 +1276,7 @@ function filterUsed(f, btn) {
 function renderAccessories() {
   document.getElementById('acc-grid').innerHTML = accessories.map(a=>`
     <div class="acc-card reveal" onclick="openAccModal(${a.id})">
-      ${productPhotoMarkup(a.image,a.title)}
+      ${catalogPhoto(a.image,a.title)}
       <div class="acc-type">${a.type}</div>
       <div class="acc-title">${a.title}</div>
       <div class="acc-usd"><span>S/</span>${a.priceUsd}</div>
@@ -1277,7 +1303,7 @@ function openModal(id, type) {
   document.getElementById('modal-body').innerHTML = `
     <div class="m-tag">${p.brand} · ${type==='sellado'?'SELLADO':type==='exhibicion'?'EXHIBICIÓN':'SEMINUEVO'}</div>
     <h2 class="m-title">${p.model}</h2>
-    ${productPhotoMarkup(p.image,p.model,'detail-photo')}
+    ${catalogPhoto(p.image,p.model,'detail-photo')}
     <div class="m-chips"><span class="m-chip">${p.storage}</span></div>
     ${p.price ? `<div class="m-prices" style="margin:14px 0"><div class="m-pbox"><div class="cur">Precio</div><div class="num">S/ ${p.price.toLocaleString()}</div></div></div>` : ''}
     <div class="m-grid">
@@ -1305,7 +1331,7 @@ function openAccModal(id) {
   document.getElementById('modal-body').innerHTML = `
     <div class="m-tag">${a.type}</div>
     <h2 class="m-title">${a.title}</h2>
-    ${productPhotoMarkup(a.image,a.title,'detail-photo')}
+    ${catalogPhoto(a.image,a.title,'detail-photo')}
     <div class="m-prices" style="margin-top:16px">
       <div class="m-pbox"><div class="cur">Precio</div><div class="num">S/ ${a.priceUsd}</div></div>
     </div>
