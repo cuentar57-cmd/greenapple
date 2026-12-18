@@ -253,6 +253,14 @@ body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--t);min-hei
 /* PRODUCT GRID */
 .product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,360px));gap:16px;justify-content:center;margin:0 auto}
 
+/* Product photos */
+.product-photo{width:100%;height:clamp(116px,25vw,220px);display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--bd);border-radius:12px;margin:9px 0 15px;overflow:hidden}
+.product-photo[hidden]{display:none}
+.product-photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;padding:8px;box-sizing:border-box}
+.product-photo.detail-photo{height:230px;margin:14px 0}
+.acc-card .product-photo{height:clamp(110px,20vw,180px)}
+.sale-tag{z-index:3}
+@media(max-width:700px){.product-photo{height:clamp(108px,34vw,168px);margin:6px 0 10px;border-radius:9px}.product-photo img{padding:5px}.product-photo.detail-photo{height:200px}}
 /* PRODUCT CARD */
 .product-card{background:var(--panel);border-radius:var(--rx);border:1px solid var(--bd);padding:26px 18px 18px;position:relative;overflow:hidden;transition:transform .4s cubic-bezier(.165,.84,.44,1),border-color .3s,box-shadow .4s;cursor:pointer;display:flex;flex-direction:column;backdrop-filter:blur(16px)}
 .product-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),var(--red) 20%,#fff 20%,#fff 80%,var(--red) 80%,var(--red));transform:scaleX(0);transition:transform .5s cubic-bezier(.16,1,.3,1)}
@@ -830,7 +838,7 @@ body.light .section {
   .holiday-ornaments i:nth-child(even)::after{width:16px}
 }
 </style>
-<script src="green-catalog.js"></script>
+<script src="green-catalog.js?v=photos1"></script>
 </head>
 <body>
 
@@ -1179,6 +1187,7 @@ function buildCard(p, type) {
   return `<div class="product-card reveal" onclick="openModal(${p.id},'${type}')">
     ${p.sale ? `<div class="sale-tag"><span class="tag-dot"></span>${p.saleLabel}</div>` : ''}
     <div class="corner-badge ${type}">${type==='sellado'?'SELLADO':type==='exhibicion'?'EXHIB.':'SEMI'}</div>
+    ${productPhotoMarkup(p.image,p.model)}
     <div class="card-body">
       <div class="card-brand">${p.brand}</div>
       <div class="card-model">${p.model.replace(p.brand+' ','')}</div>
@@ -1215,10 +1224,10 @@ async function loadStoreCatalog(){
     for(const row of rows){
       const name=escapeHtml(row.name),brand=escapeHtml(row.brand),promo=escapeHtml(row.promo);
       if(row.category==='accesorio'){
-        accessories.push({id:row.id,title:name,type:brand,priceUsd:row.price,promo});
+        accessories.push({id:row.id,title:name,type:brand,priceUsd:row.price,promo,image:row.image_url});
       }else{
         const group=row.category==='sellado'?sealed_new:exhibicion;
-        group.push({id:row.id,model:name,brand,storage:escapeHtml(row.storage),price:row.price,sale:!!promo,saleLabel:promo,
+        group.push({id:row.id,model:name,brand,storage:escapeHtml(row.storage),price:row.price,sale:!!promo,saleLabel:promo,image:row.image_url,
           colors:row.colors.map(c=>({name:escapeHtml(c.name),bg:hex(c.bg),text:hex(c.text)}))});
       }
     }
@@ -1241,6 +1250,7 @@ function filterUsed(f, btn) {
 function renderAccessories() {
   document.getElementById('acc-grid').innerHTML = accessories.map(a=>`
     <div class="acc-card reveal" onclick="openAccModal(${a.id})">
+      ${productPhotoMarkup(a.image,a.title)}
       <div class="acc-type">${a.type}</div>
       <div class="acc-title">${a.title}</div>
       <div class="acc-usd"><span>S/</span>${a.priceUsd}</div>
@@ -1267,6 +1277,7 @@ function openModal(id, type) {
   document.getElementById('modal-body').innerHTML = `
     <div class="m-tag">${p.brand} · ${type==='sellado'?'SELLADO':type==='exhibicion'?'EXHIBICIÓN':'SEMINUEVO'}</div>
     <h2 class="m-title">${p.model}</h2>
+    ${productPhotoMarkup(p.image,p.model,'detail-photo')}
     <div class="m-chips"><span class="m-chip">${p.storage}</span></div>
     ${p.price ? `<div class="m-prices" style="margin:14px 0"><div class="m-pbox"><div class="cur">Precio</div><div class="num">S/ ${p.price.toLocaleString()}</div></div></div>` : ''}
     <div class="m-grid">
@@ -1294,6 +1305,7 @@ function openAccModal(id) {
   document.getElementById('modal-body').innerHTML = `
     <div class="m-tag">${a.type}</div>
     <h2 class="m-title">${a.title}</h2>
+    ${productPhotoMarkup(a.image,a.title,'detail-photo')}
     <div class="m-prices" style="margin-top:16px">
       <div class="m-pbox"><div class="cur">Precio</div><div class="num">S/ ${a.priceUsd}</div></div>
     </div>
